@@ -13,7 +13,7 @@
     --ink: #1c1a17;
     --ink-soft: #4a4640;
     --rule: #e8e2d4;
-    --accent: #d97706;
+    --accent: #944708;
     --accent-soft: #fef3c7;
     --max-width: 720px;
   }
@@ -27,7 +27,7 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
-    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   main {
     max-width: var(--max-width);
@@ -109,7 +109,7 @@
   h3 {
     font-size: 17px;
     font-weight: 600;
-    margin: 22px 0 8px;
+    margin: 24px 0 8px;
   }
   p { margin: 0 0 14px; }
   ul { padding-left: 22px; margin: 0 0 14px; }
@@ -137,6 +137,23 @@
     gap: 12px;
   }
   footer a { color: var(--ink-soft); }
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 18px;
+    font: 600 15px/1.6 system-ui, sans-serif;
+  }
+  .quick-links a, .lang-switcher a { padding-block: 4px; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  h2[id] { scroll-margin-top: 20px; }
+  h2:target { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 5px; }
+  li + li { margin-top: 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+  footer span { min-width: 0; }
   @media (max-width: 540px) {
     body { font-size: 16px; }
     main { padding: 32px 18px 64px; }
@@ -152,45 +169,81 @@
   <header class="doc">
     <p class="eyebrow">MangoX · Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: 23 November 2026</p>
+    <p class="effective">Published and effective · <time datetime="2026-12-21">21 December 2026</time></p>
     <p class="governing">This English version is the primary version. Translations are provided for user convenience.</p>
+    <nav class="quick-links" aria-label="Quick links">
+      <a href="#visibility">Visibility and contacts</a>
+      <a href="#deletion">Delete your account</a>
+      <a href="#rights">Your rights and support</a>
+    </nav>
   </header>
-<p>This Privacy Policy explains how <strong>MangoX</strong> (“we”, “us”, or “the Service”) collects, uses, stores, and discloses information when you use the MangoX mobile application and related services. By using MangoX, you agree to the practices described here.</p>
+<p>NetAI (주식회사 넷아이), based in South Korea, operates the MangoX app and related services. This policy explains what personal information we collect, how we use it and who receives it.</p>
 <h2>1. Who we are</h2>
 <p>MangoX is a location-based mobile platform that lets adult users check in at participating venues, see who is taking part in venue sessions, and use in-app participation features. Some session-based features allow participants in the same session to interact and connect with each other within the app. MangoX is intended for users aged 18 or older.</p>
 <h2>2. Adults only</h2>
-<p>MangoX is intended exclusively for users who are 18 years of age or older. We do not knowingly collect personal information from anyone under 18. If we learn that we have collected personal information from a person under 18, we will delete that information.</p>
+<p>You must be at least 18 to use MangoX. If the applicable age of majority is higher, you must meet that age requirement. We do not knowingly collect personal information from anyone under 18. If we learn that we have done so, we delete that information.</p>
 <h2>3. Information we collect</h2>
-<p>The categories of information we collect from you are described in Sections 4 through 8 below. We do not collect any data not described in this Privacy Policy.</p>
-<h2>4. LINE Login and authentication</h2>
-<p>MangoX uses LINE Login for authentication. When you sign in with LINE, we receive:</p><ul><li>Your LINE user identifier.</li><li>Your LINE display name.</li><li>Your profile image (if you authorize it).</li><li>Your email address (if you authorize it).</li></ul><p>This information is used to create and authenticate your MangoX account. Your LINE password is never shared with MangoX.</p>
+<p>Sections 4 to 8 cover account details, profiles, location, photos and service activity. When you contact support, we also process your message and the contact details needed to respond and verify your identity.</p>
+<h2>4. Sign-in and authentication</h2>
+<p>You can sign in with LINE or Apple where supported on your device. We use the identifier issued by your chosen provider and the authentication result to create and verify your MangoX account. Depending on your LINE permissions, we may also receive your display name and profile photo. MangoX does not receive your password for either service.</p>
+<p>We use session information to keep you signed in. Sign out of MangoX in the app when you finish using a shared device.</p>
 <h2>5. Profile information</h2>
-<p>You may provide additional profile information, including:</p><ul><li>Nickname or display name within MangoX.</li><li>Confirmation that you are 18 or older.</li><li>Gender.</li><li>A short self-introduction (if provided).</li><li>Other profile fields the app exposes from time to time.</li></ul><p>This information is stored on our servers and shown to other members of your session as part of the Service, and, where described under “View Mode and Day View viewers” below, to users who hold a View Mode or Day View pass.</p>
+<p>We store your nickname, gender, confirmation of adult status and any photo you add on our servers to create your profile and check eligibility. Section 10 explains what other members can see.</p>
 <h2>6. Location and venue check-in</h2>
 <p>To support venue check-in and geofence-based session participation, MangoX collects your device location (GPS or equivalent) while you are using the relevant features.</p><ul><li>Location is used to confirm that you are physically at or near a participating venue.</li><li>Location is used to associate you with the correct venue session for participation features.</li><li>We do not continuously track your background location for advertising purposes.</li><li>You can revoke location permissions in your device settings; doing so may disable check-in and related features.</li></ul>
 <h2>7. Profile photo and automated image analysis</h2>
 <p>When you upload a profile photo, the image is stored on our servers and processed by automated image analysis — including third-party services such as <strong>AWS Rekognition</strong>. The analysis is used solely to assess the photo for:</p><ul><li>Basic image quality.</li><li>Presence of a clearly visible face.</li><li>Number of faces in the image.</li><li>Suitability as a real profile photo.</li><li>Detection of clearly inappropriate or unsafe content.</li></ul><p>This analysis is <strong>not</strong> identity verification, and we do not use facial data to identify you outside the Service, to track you across other services, or to share biometric data with advertisers.</p>
-<h2>8. Interaction and session data</h2>
-<p>As you use the Service, we collect interaction data including:</p><ul><li>Hearts you send and receive (sender, recipient, timestamp, session).</li><li>Pick3 selections you make.</li><li>In-app connection events between participants in the same session.</li><li>Session snapshots used internally to determine who took part in each session. Scores used to build these snapshots are calculated internally and are not shown in the app.</li><li>Check-in and check-out records, session participation, and venue presence.</li><li>Standard technical data such as device type, OS version, app version, IP address, and crash logs.</li></ul>
+<h2>8. Games, interactions and service activity</h2>
+<ul>
+  <li>We use the venue, check-in and check-out times and session records to identify participants at the venue.</li>
+  <li>We process game records, GAME Activity Points, game counts and your decisions to share or withdraw activity to run games, confirm results and apply your visibility choices.</li>
+  <li>To deliver reactions and manage connections, we record who interacts through Hearts, Stars and Pick3, and when. We also process matches, contact sharing settings, exchange requests and acceptances.</li>
+  <li>We use reports and related records to investigate concerns and prevent harm. Block records help limit what two members can see about each other.</li>
+  <li>When you buy a pass, we use store transaction verification data and pass status to verify the purchase, grant access, check eligibility for restoration and resolve refunds or disputes.</li>
+  <li>We may process technical information such as device type, operating system, app version and IP address to connect you to the service, troubleshoot errors and prevent abuse.</li>
+</ul>
 <h2>9. How we use information</h2>
 <p>We use the information described above to:</p><ul><li>Operate the Service: authenticate you, place you into the correct venue session, provide participation features, and enable in-app interaction between participants.</li><li>Maintain photo and profile quality so the Service shows real, appropriate profiles to other participants.</li><li>Detect and prevent fraud, impersonation, abuse, harassment, and unsafe behavior.</li><li>Monitor service performance, debug issues, and improve features through aggregated analytics.</li><li>Send operational notifications related to your account or session.</li><li>Comply with applicable law.</li></ul><p>We do <strong>not</strong> sell your personal information to advertisers.</p>
-<h2>10. Sharing with service providers</h2>
-<p>We share data only in the following limited cases:</p><ul><li><strong>Other members of your session.</strong> Your nickname, profile photo, gender, and participation status are visible to other members in the same MangoX session, consistent with the design of the Service.</li><li><strong>View Mode and Day View viewers.</strong> If you take part in a session as a female member, your nickname and approved profile photo are also shown during that session (21:00–04:00 ICT) to users who hold a paid View Mode pass. View Mode users do not need to be at the venue and can view the members of any open MangoX venue. View Mode Plus lets them view your photo in a larger size. Some members of a session are also shown the next day (09:00–21:00 ICT) to users who hold a Day View pass for that venue. Male members are not shown on these viewer surfaces. Users who have blocked each other, in either direction, do not see each other on these surfaces.</li><li><strong>Infrastructure and service providers.</strong> For example: <em>Supabase</em> for backend storage and authentication infrastructure, <em>LINE</em> for sign-in, <em>AWS</em> (including AWS Rekognition) for image storage and image analysis, and our hosting, logging, and analytics providers. These providers process data on our behalf under appropriate contractual safeguards.</li><li><strong>Legal requests.</strong> We may disclose information when required by law, legal process, or to protect the rights, safety, or property of MangoX, our users, or the public.</li></ul>
+<h2 id="visibility">10. What other members see and how we share information</h2>
+<h3>Participants at the venue</h3>
+<p>People in the same session can see each other’s nickname, approved profile photo, gender and participation status. The venue and time can reveal a visit. Even if you keep your activity off viewer screens, you may still appear in the session’s participant list.</p>
+<h3>You choose visibility each business day</h3>
+<p>GAME activity is private by default for everyone, regardless of gender. Only members who opt in for that business day can appear in viewer lists. You choose before your first game of the day and can play privately. Holders of the relevant pass can view these lists even when away from the venue.</p>
+<ul>
+  <li><strong>Night View</strong> · Members who opt in may appear in random order with their nickname, approved profile photo, GAME Activity Points and number of games.</li>
+  <li><strong>Day View</strong> · The next day, the venue’s viewer list may feature some of the members who opted in the previous night.</li>
+</ul>
+<p>Viewer screens show photos at normal size and do not show the number of Hearts received.</p>
+<p>You can withdraw your choice to appear at any time in MY. You can opt back in from the next business day. We cannot take back information another person has already seen.</p>
+<h3>Account identifiers used to distinguish members</h3>
+<p>We use an account identifier issued by LINE or Apple to distinguish members and their profiles. This identifier may reach another member’s device as part of a participant list for the same session, some viewer data or a photo link. The app does not display it. It is separate from your phone number and the LINE ID used to find friends.</p>
+<h3>Exchanging contact details and blocking members</h3>
+<p>Adding a LINE ID for contact is optional. Contact sharing is a separate choice from viewer visibility. A match may see the LINE ID you entered depending on your sharing settings and whether a contact exchange request was made and accepted. Check these settings when adding or changing your ID.</p>
+<p>You can block or report someone from their profile. A block by either member limits what the two members can see about each other.</p>
+<h3>Service providers and legal requests</h3>
+<p>We use LINE or Apple for sign-in, Supabase for data storage and authentication, and AWS (including Rekognition) for photo storage and analysis. Apple or Google processes in-app purchases through its store. Hosting, logging and analytics providers may process information to help us operate the service.</p>
+<p>We may disclose relevant information as required by law or legal process, or when necessary to protect the rights and safety of users, NetAI or the public.</p>
 <h2>11. Data retention</h2>
 <p>We retain account, profile, and usage data for as long as your account is active, and for a reasonable period afterwards as needed for fraud prevention, dispute resolution, safety, legal compliance, and service improvement. Profile photos and uploaded images are retained while your account is active and removed within a reasonable period after deletion of your account.</p>
-<h2>12. Account deletion and data deletion requests</h2>
-<div class="callout"><strong>How to request deletion.</strong><br />MangoX provides an in-app method for requesting account deletion. You can start a deletion request by tapping the account icon at the top right of the screen and selecting “Delete account”, or from the “Delete account” link shown at the bottom of the account section of the My tab.<br /><br />If you cannot use the app, the external request instructions are available at <a href="https://www.mangox.app/account-deletion">www.mangox.app/account-deletion</a>.<br /><br />When a deletion request is accepted, MangoX records the account for deletion processing and may restrict further use of the service. After identity verification and review of applicable legal retention requirements, personal data associated with the account is deleted or anonymized as applicable.<br /><br />Certain records may be retained for a limited period where required for legal compliance, payment records, security, fraud prevention, or dispute handling, and are handled according to the applicable retention requirements. If you have questions about a deletion request, contact <a href="mailto:support@mangox.app">support@mangox.app</a>.</div>
-<h2>13. Your choices and permissions</h2>
-<p>You may at any time:</p><ul><li>Stop using the Service.</li><li>Update or remove profile fields via in-app controls where available.</li><li>Revoke location, camera, or photo permissions via your device settings.</li><li>Sign out of LINE Login within the device, which will also sign you out of MangoX.</li><li>Request deletion of your MangoX account and associated personal data (see Section 12).</li></ul>
+<h2 id="deletion">12. Account deletion and data deletion requests</h2>
+<div class="callout">
+  <p>In MY, select Delete account in the account section. You can also request deletion from the account icon at the top right of the screen.</p>
+  <p>If you cannot use the app, follow the <a href="https://www.mangox.app/account-deletion">account deletion instructions</a> and email <a href="mailto:support@mangox.app">support@mangox.app</a>. Do not send passwords or verification codes.</p>
+</div>
+<p>Submitting a request starts the process. We may restrict access while we verify your identity and check legal retention requirements. We then delete the account and delete or anonymize the associated personal information as appropriate. Deleting your MangoX account does not delete your LINE or Apple account.</p>
+<p>We keep any records needed for payment recordkeeping, legal obligations, disputes or fraud prevention only for as long as needed for those purposes.</p>
+<h2 id="rights">13. Your choices and permissions</h2>
+<p>You can edit your profile and visibility settings in the app and revoke access to location, camera and photos in your device settings. You or an authorized representative can contact us using Section 17 to request access, correction, deletion, restriction of processing or withdrawal of consent. We may need to verify your identity or the representative’s authority.</p>
 <h2>14. Security</h2>
-<p>We use industry-standard administrative, technical, and physical safeguards (including transport encryption, server-side access controls, and least-privilege database policies) to protect your information. No method of transmission or storage is 100% secure, so we cannot guarantee absolute security.</p>
+<p>We use safeguards such as encryption in transit and server access controls. Some risks remain when information is transmitted or stored.</p>
 <h2>15. International processing</h2>
-<p>MangoX may process and store data in countries outside your country of residence, including in regions where our infrastructure providers (such as Supabase and AWS) operate. By using the Service, you understand that your information may be transferred to and processed in those locations under the safeguards described in this Policy.</p>
+<p>Your information may be processed or stored outside your country of residence in regions where infrastructure providers such as Supabase and AWS operate. For questions about international processing, contact us using Section 17.</p>
 <h2>16. Changes to this Privacy Policy</h2>
-<p>We may update this Privacy Policy from time to time. When we make material changes, we will update the effective date above and, where appropriate, notify users through the app or by other reasonable means.</p>
+<p>This revision clarifies session lists, viewer visibility and withdrawal, sign-in identifiers, contact exchange and account deletion. Updating this policy does not change your visibility settings.</p>
+<p>We publish changes and their effective dates on this page. For material changes, we also notify you through the app or other appropriate channels where required. Where separate consent is required, publishing this policy does not replace it.</p>
 <h2>17. Contact</h2>
-<p>If you have questions, requests, or complaints about this Privacy Policy or your data, contact us at <a href="mailto:support@mangox.app">support@mangox.app</a>.</p>
-  <footer><span>MangoX · Privacy Policy · Effective 2026-05-19</span><span><a href="/legal/terms">Terms of Use →</a></span></footer>
+<p>For privacy questions, requests to exercise your rights or complaints, contact MangoX Support at <a href="mailto:support@mangox.app">support@mangox.app</a>.</p>
+  <footer><span>MangoX · Privacy Policy · <time datetime="2026-12-21">21 December 2026</time></span><span><a href="/legal/terms">Terms of Use →</a></span></footer>
 </main>
 </body>
 </html>
