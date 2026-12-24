@@ -74,10 +74,16 @@
     background:linear-gradient(90deg,var(--gold),var(--magenta));border-radius:2px;opacity:.85;}
   .hero .tag{color:var(--muted);font-size:clamp(15px,2.3vw,18px);max-width:440px;}
   .hero .sub{font-size:clamp(14px,2.2vw,17px);font-weight:600;color:var(--gold2);letter-spacing:.02em;margin-bottom:8px;text-transform:uppercase;}
-  .stores{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px;}
-  .store{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;font-size:14.5px;font-weight:700;border:1px solid var(--line2);}
-  .store.primary{background:#fff;color:var(--ink);border-color:#fff;}
-  .store.soon{color:var(--muted);}
+  .stores{max-width:410px;margin-top:28px;scroll-margin-top:96px;}
+  .stores h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 11px;font-size:17px;line-height:1.4;letter-spacing:-.01em;}
+  .stores h2 span{font-size:13px;color:#c9c6d2;font-weight:500;letter-spacing:0;}
+  .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr));gap:10px;}
+  .platform{min-width:0;padding:11px 14px;border:1px solid var(--line2);border-radius:14px;background:var(--panel);}
+  .platform span{display:block;color:var(--gold2);font-size:12px;font-weight:650;letter-spacing:.03em;}
+  .platform strong{display:block;font-size:16px;font-weight:750;}
+  .store-note{margin-top:10px;color:#c9c6d2;font-size:13px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;}
+  @media(max-width:430px){.nav-in{height:auto;min-height:60px;flex-wrap:wrap;gap:4px 8px;padding-block:8px;}.nav-right{flex-wrap:wrap;gap:4px;margin-left:auto;}.nav-in.wrap{padding-inline:12px;}}
+  @media(max-width:360px){.nav-cta{padding:7px 8px;}.lang button{padding:6px 4px;}}
   .chip{display:inline-block;margin-top:20px;font-size:12px;font-weight:700;letter-spacing:.14em;
     color:var(--gold);border:1px solid var(--line2);border-radius:999px;padding:5px 14px;}
 
@@ -237,7 +243,7 @@
         <button type="button" data-lang="th">TH</button>
         <button type="button" data-lang="zh">ZH</button>
       </div>
-      <a class="nav-cta" href="#get" data-i18n="nav.cta">Get the app</a>
+      <a class="nav-cta" href="#get" data-i18n="nav.cta">App info</a>
     </div>
   </div>
 </nav>
@@ -250,9 +256,13 @@
       <h1>MangoX</h1>
       <div class="triad"><span data-i18n="hero.t1">Discover.</span><span data-i18n="hero.t2">Watch.</span><span data-i18n="hero.t3">Connect.</span></div>
       <p class="tag" data-i18n="hero.tag">Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual.</p>
-      <div class="stores" id="get">
-        <a class="store primary" href="#" aria-label="Download on the App Store">App Store</a>
-        <span class="store soon" data-i18n="hero.gplay">Google Play — Coming Soon</span>
+      <div class="stores" id="get" role="region" aria-labelledby="platform-title">
+        <h2 id="platform-title">MangoX 1.3.1 <span data-i18n="hero.platforms">Supported platforms</span></h2>
+        <div class="platforms">
+          <div class="platform"><span>Android</span><strong>Google Play</strong></div>
+          <div class="platform"><span>iOS</span><strong>App Store</strong></div>
+        </div>
+        <p class="store-note" data-i18n="hero.release">Downloads open as version 1.3.1 is released on each store.</p>
       </div>
       <span class="chip" data-i18n="hero.adults">Adults Only</span>
     </div>
@@ -409,9 +419,9 @@
 <script>
   var I18N = {
     en:{
-      "nav.how":"How it works","nav.night":"The night","nav.venues":"Venues","nav.safety":"Safety","nav.cta":"Get the app",
+      "nav.how":"How it works","nav.night":"The night","nav.venues":"Venues","nav.safety":"Safety","nav.cta":"App info",
       "hero.sub":"Venue-Based Nightlife Platform","hero.t1":"Discover.","hero.t2":"Watch.","hero.t3":"Connect.",
-      "hero.tag":"Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual.","hero.gplay":"Google Play — Coming Soon","hero.adults":"Adults Only",
+      "hero.tag":"Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual.","hero.platforms":"Supported platforms","hero.release":"Downloads open as version 1.3.1 is released on each store.","hero.adults":"Adults Only",
       "how.eb":"How MangoX works","how.h2":"Three steps inside the venue.","how.lead":"A simple loop built for a real night out — check in on location, show interest in people you like, and connect only when interest is mutual.",
       "how.s1h":"Check In","how.s1p":"Arrive at a participating venue and check in on location to enter the night's session.",
       "how.s2h":"Connect","how.s2p":"Send Hearts, Star and Pick3 to people you're interested in. They are private signals between the two of you.",
@@ -443,9 +453,9 @@
       "fo.op1":"Operated by NetAI","fo.op2":"South Korea","fo.privacy":"Privacy Policy","fo.terms":"Terms of Service","fo.copy":"© 2026 NetAI. MangoX is a product and service owned and operated by NetAI."
     },
     ko:{
-      "nav.how":"이용 방법","nav.night":"그날 밤","nav.venues":"참여 클럽","nav.safety":"안전","nav.cta":"앱 받기",
+      "nav.how":"이용 방법","nav.night":"그날 밤","nav.venues":"참여 클럽","nav.safety":"안전","nav.cta":"앱 안내",
       "hero.sub":"베뉴 기반 나이트라이프 플랫폼","hero.t1":"발견.","hero.t2":"관전.","hero.t3":"연결.",
-      "hero.tag":"파타야의 밤 — 지원 클럽에서 체크인하고, 관심을 보내고, 서로 관심이 있으면 LINE으로 연결하세요.","hero.gplay":"Google Play — 출시 예정","hero.adults":"성인 전용",
+      "hero.tag":"파타야의 밤 — 지원 클럽에서 체크인하고, 관심을 보내고, 서로 관심이 있으면 LINE으로 연결하세요.","hero.platforms":"지원 플랫폼","hero.release":"각 스토어에서 1.3.1이 출시되면 다운로드할 수 있습니다.","hero.adults":"성인 전용",
       "how.eb":"이용 방법","how.h2":"클럽 안에서, 세 단계.","how.lead":"실제로 즐기는 밤을 위한 단순한 흐름 — 현장에서 체크인하고, 마음에 드는 사람에게 관심을 보내고, 서로 관심이 있을 때만 연결됩니다.",
       "how.s1h":"체크인","how.s1p":"참여 클럽에 도착해 현장에서 체크인하면 그날 밤 세션이 시작됩니다.",
       "how.s2h":"관심 보내기","how.s2p":"관심 있는 사람에게 하트, Star, Pick3를 보내세요. 두 사람 사이의 비공개 신호입니다.",
@@ -477,9 +487,9 @@
       "fo.op1":"NetAI 운영","fo.op2":"대한민국","fo.privacy":"개인정보처리방침","fo.terms":"이용약관","fo.copy":"© 2026 NetAI. MangoX는 NetAI가 소유하고 운영하는 제품 및 서비스입니다."
     },
     th:{
-      "nav.how":"วิธีใช้งาน","nav.night":"ค่ำคืน","nav.venues":"สถานที่","nav.safety":"ความปลอดภัย","nav.cta":"ดาวน์โหลดแอป",
+      "nav.how":"วิธีใช้งาน","nav.night":"ค่ำคืน","nav.venues":"สถานที่","nav.safety":"ความปลอดภัย","nav.cta":"ข้อมูลแอป",
       "hero.sub":"แพลตฟอร์มไนต์ไลฟ์ประจำสถานที่","hero.t1":"ค้นพบ.","hero.t2":"ชม.","hero.t3":"เชื่อมต่อ.",
-      "hero.tag":"ค่ำคืนในพัทยา — เช็คอินที่คลับที่รองรับ ส่งความสนใจ และเชื่อมต่อทาง LINE เมื่อสนใจกันทั้งสองฝ่าย","hero.gplay":"Google Play — เร็ว ๆ นี้","hero.adults":"สำหรับผู้ใหญ่เท่านั้น",
+      "hero.tag":"ค่ำคืนในพัทยา — เช็คอินที่คลับที่รองรับ ส่งความสนใจ และเชื่อมต่อทาง LINE เมื่อสนใจกันทั้งสองฝ่าย","hero.platforms":"แพลตฟอร์มที่รองรับ","hero.release":"ดาวน์โหลดเวอร์ชัน 1.3.1 ได้เมื่อเปิดให้บริการในแต่ละสโตร์","hero.adults":"สำหรับผู้ใหญ่เท่านั้น",
       "how.eb":"วิธีการทำงานของ MangoX","how.h2":"สามขั้นตอนภายในสถานที่","how.lead":"ขั้นตอนง่าย ๆ สำหรับค่ำคืนจริง — เช็คอินที่สถานที่ ส่งความสนใจให้คนที่คุณชอบ และเชื่อมต่อเมื่อสนใจกันทั้งสองฝ่ายเท่านั้น",
       "how.s1h":"เช็คอิน","how.s1p":"มาถึงสถานที่ที่ร่วมรายการแล้วเช็คอินเพื่อเข้าสู่เซสชันของค่ำคืนนั้น",
       "how.s2h":"ส่งความสนใจ","how.s2p":"ส่ง Heart, Star และ Pick3 ให้คนที่คุณสนใจ เป็นสัญญาณส่วนตัวระหว่างคุณสองคน",
@@ -511,9 +521,9 @@
       "fo.op1":"ดำเนินการโดย NetAI","fo.op2":"เกาหลีใต้","fo.privacy":"นโยบายความเป็นส่วนตัว","fo.terms":"ข้อกำหนดการให้บริการ","fo.copy":"© 2026 NetAI. MangoX เป็นผลิตภัณฑ์และบริการที่เป็นเจ้าของและดำเนินการโดย NetAI"
     },
     zh:{
-      "nav.how":"使用方式","nav.night":"夜晚","nav.venues":"场馆","nav.safety":"安全","nav.cta":"获取应用",
+      "nav.how":"使用方式","nav.night":"夜晚","nav.venues":"场馆","nav.safety":"安全","nav.cta":"应用信息",
       "hero.sub":"场馆夜生活平台","hero.t1":"发现。","hero.t2":"观看。","hero.t3":"连接。",
-      "hero.tag":"芭提雅之夜 — 在支持的俱乐部签到、表达好感，双方互有好感时通过 LINE 联系。","hero.gplay":"Google Play — 即将上线","hero.adults":"仅限成人",
+      "hero.tag":"芭提雅之夜 — 在支持的俱乐部签到、表达好感，双方互有好感时通过 LINE 联系。","hero.platforms":"支持平台","hero.release":"1.3.1 版在各应用商店上线后即可下载。","hero.adults":"仅限成人",
       "how.eb":"MangoX 如何运作","how.h2":"场馆内的三个步骤。","how.lead":"为真实夜晚设计的简单流程 — 到场签到，向喜欢的人表达好感，只有双方互相感兴趣时才会连接。",
       "how.s1h":"签到","how.s1p":"抵达合作场馆并现场签到，即可进入当晚的场次。",
       "how.s2h":"表达好感","how.s2p":"向感兴趣的人发送 Heart、Star 和 Pick3。这些是你们两人之间的私密信号。",
@@ -556,6 +566,9 @@
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
       var k=el.getAttribute("data-i18n-html"); if(d[k]!=null) el.innerHTML=d[k];
     });
+    var pathSuffix = lang === "en" ? "/" : "/" + lang + "/";
+    document.querySelector('[data-i18n="fo.privacy"]').href = "/legal/privacy" + pathSuffix;
+    document.querySelector('[data-i18n="fo.terms"]').href = "/legal/terms" + pathSuffix;
     document.querySelectorAll(".lang button").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-lang")===lang);
     });
