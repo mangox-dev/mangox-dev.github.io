@@ -226,17 +226,54 @@
       terms: "服务条款",
       docTitleInvite: "MangoX — 好友邀请",
       docTitleNotFound: "MangoX — 未找到页面"
+    },
+    "zh-hant": {
+      eyebrow: "好友邀請",
+      wfTitle: "MangoX 好友邀請連結",
+      wfLead: "請保留這個邀請連結。你可以在 MangoX 內使用連結或邀請碼來確認邀請。",
+      wfNote: "請在 MangoX App 內確認邀請，本頁不會登記任何資訊。",
+      stepsTitle: "使用方式",
+      step1: "在手機上安裝 MangoX。",
+      step2: "在 App 內確認邀請前，請保留這個連結或邀請碼。",
+      getApp: "取得 App",
+      play: "從 Google Play 下載",
+      appStoreSoon: "App Store — 即將推出",
+      appStore: "從 App Store 下載",
+      keepTitle: "儲存邀請資訊",
+      linkLabel: "邀請連結",
+      codeLabel: "邀請碼",
+      copyLink: "複製連結",
+      copyCode: "複製邀請碼",
+      copied: "已複製。",
+      copyFailed: "無法複製。請長按文字進行複製。",
+      ntTitle: "需要邀請連結",
+      ntLead: "請向朋友索取 MangoX 邀請連結，然後開啟該連結。",
+      mfTitle: "邀請連結不完整",
+      mfLead: "複製時可能漏了一部分，請朋友重新分享連結。",
+      nfEyebrow: "找不到網頁",
+      nfTitle: "找不到這個網頁",
+      nfLead: "你要前往的網頁不存在或已移至其他位置。",
+      home: "前往 MangoX 首頁 →",
+      adults: "僅限成人 · 18+",
+      privacy: "隱私權政策",
+      terms: "使用條款",
+      docTitleInvite: "MangoX — 好友邀請",
+      docTitleNotFound: "MangoX — 找不到網頁"
     }
   };
-  var LANG_HTML = { en: "en", ko: "ko", th: "th", zh: "zh-Hans" };
-  var LANG_ORDER = ["en", "ko", "th", "zh"];
+  var LANG_HTML = { en: "en", ko: "ko", th: "th", zh: "zh-Hans", "zh-hant": "zh-Hant" };
+  var LANG_ORDER = ["en", "ko", "th", "zh", "zh-hant"];
+  var LABELS = ["EN", "KO", "TH", "简", "繁"];
+  var FULL_LABELS = ["English", "한국어", "ไทย", "简体中文", "繁體中文"];
   // The site-wide language preference key (index.html). Language only.
   var LANG_KEY = "mangox_lang";
 
   function pickLang(saved, browserLang) {
-    if (saved && I18N[saved]) return saved;
-    var b = String(browserLang || "").toLowerCase().slice(0, 2);
-    return I18N[b] ? b : "en";
+    if (LANG_ORDER.indexOf(saved) !== -1) return saved;
+    var b = String(browserLang || "").toLowerCase().replace(/_/g, "-");
+    if (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(b)) return "zh-hant";
+    var base = b.split("-")[0];
+    return LANG_ORDER.indexOf(base) !== -1 ? base : "en";
   }
 
   // --------------------------------------------------------------------------
@@ -341,6 +378,8 @@
 
   function render(state, lang) {
     var t = I18N[lang];
+    var localizedHome = "/?lang=" + lang;
+    var suffix = lang === "en" ? "/" : "/" + lang + "/";
     var app = document.getElementById("mx-app");
     while (app.firstChild) app.removeChild(app.firstChild);
     document.documentElement.setAttribute("lang", LANG_HTML[lang]);
@@ -352,13 +391,16 @@
     var top = el("header", "top");
     var topIn = el("div", "wrap top-in");
     var brand = el("a", "brand", "MangoX ");
-    brand.href = "/";
+    brand.href = localizedHome;
     brand.appendChild(el("span", "by", "by NetAI"));
     var langBox = el("div", "lang");
     langBox.setAttribute("role", "group");
     langBox.setAttribute("aria-label", "Language");
-    LANG_ORDER.forEach(function (code) {
-      var b = el("button", code === lang ? "on" : null, code.toUpperCase());
+    LANG_ORDER.forEach(function (code, index) {
+      var b = el("button", code === lang ? "on" : null, LABELS[index]);
+      b.lang = LANG_HTML[code];
+      b.setAttribute("aria-label", FULL_LABELS[index]);
+      b.setAttribute("aria-pressed", String(code === lang));
       b.type = "button";
       b.addEventListener("click", function () {
         try { localStorage.setItem(LANG_KEY, code); } catch (e) { /* private mode */ }
@@ -380,7 +422,7 @@
       wrap.appendChild(el("h1", null, t.nfTitle));
       wrap.appendChild(el("p", "lead", t.nfLead));
       var home = el("a", "home", t.home);
-      home.href = "/";
+      home.href = localizedHome;
       wrap.appendChild(home);
     } else {
       wrap.appendChild(el("p", "eyebrow", t.eyebrow));
@@ -430,9 +472,9 @@
     foot.appendChild(el("span", null, "© 2026 NetAI · MangoX"));
     var links = el("span");
     var privacy = el("a", null, t.privacy);
-    privacy.href = "/legal/privacy";
+    privacy.href = "/legal/privacy" + suffix;
     var terms = el("a", null, t.terms);
-    terms.href = "/legal/terms";
+    terms.href = "/legal/terms" + suffix;
     links.appendChild(privacy);
     links.appendChild(document.createTextNode(" · "));
     links.appendChild(terms);
