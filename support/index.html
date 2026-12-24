@@ -1,177 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>MangoX — Support</title>
-<meta name="description" content="MangoX customer support: sign-in, passes and payments, refunds, privacy and account deletion." />
-<meta name="robots" content="index,follow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MangoX Support</title>
+<meta name="description" content="Get help with sign-in, passes, refunds, safety or account deletion." />
 <link rel="canonical" href="https://www.mangox.app/support/" />
+<link rel="alternate" hreflang="en" href="https://www.mangox.app/support/" />
+<link rel="alternate" hreflang="ko" href="https://www.mangox.app/support/ko/" />
+<link rel="alternate" hreflang="th" href="https://www.mangox.app/support/th/" />
+<link rel="alternate" hreflang="zh-Hans" href="https://www.mangox.app/support/zh/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://www.mangox.app/support/zh-hant/" />
+<link rel="alternate" hreflang="x-default" href="https://www.mangox.app/support/" />
 <style>
-  :root {
-    --bg: #fffdf7;
-    --ink: #1c1a17;
-    --ink-soft: #4a4640;
-    --rule: #e8e2d4;
-    --accent: #d97706;
-    --accent-soft: #fef3c7;
-    --max-width: 720px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: ui-serif, "Iowan Old Style", "Apple Garamond", Georgia, "Times New Roman", "Noto Serif KR", "Noto Serif Thai", "Noto Serif SC", "Noto Serif TC", serif;
-    font-size: 17px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    -webkit-text-size-adjust: 100%;
-    word-break: keep-all;
-  }
-  main {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 48px 24px 96px;
-  }
-  .lang-switcher {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
-    padding: 14px 16px;
-    margin: 0 0 36px;
-    background: #faf6ec;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-  }
-  .lang-switcher .lang-label {
-    color: var(--ink-soft);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-right: 4px;
-  }
-  .lang-switcher a {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--accent);
-  }
-  .lang-switcher a:hover { color: var(--ink); border-bottom-style: solid; }
-  .lang-switcher .lang-active {
-    color: var(--ink);
-    font-weight: 600;
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 1px;
-  }
-  header.doc {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 24px;
-    margin-bottom: 32px;
-  }
-  .eyebrow {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 12px;
-  }
-  h1 {
-    font-size: 36px;
-    line-height: 1.2;
-    margin: 0 0 12px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .effective {
-    color: var(--ink-soft);
-    font-size: 14px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  .governing {
-    margin: 18px 0 0;
-    padding: 12px 16px;
-    background: var(--accent-soft);
-    border-left: 3px solid var(--accent);
-    border-radius: 0 6px 6px 0;
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.55;
-  }
-  h2 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 36px 0 10px;
-    letter-spacing: -0.005em;
-  }
-  h3 {
-    font-size: 17px;
-    font-weight: 600;
-    margin: 22px 0 8px;
-  }
-  p { margin: 0 0 14px; }
-  ul { padding-left: 22px; margin: 0 0 14px; }
-  li { margin-bottom: 6px; }
-  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; }
-  .callout {
-    background: var(--accent-soft);
-    border-left: 3px solid var(--accent);
-    padding: 14px 18px;
-    margin: 18px 0;
-    border-radius: 0 6px 6px 0;
-    font-size: 15px;
-  }
-  footer {
-    margin-top: 56px;
-    padding-top: 20px;
-    border-top: 1px solid var(--rule);
-    font-size: 13px;
-    color: var(--ink-soft);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  footer a { color: var(--ink-soft); }
-  @media (max-width: 540px) {
-    body { font-size: 16px; }
-    main { padding: 32px 18px 64px; }
-    h1 { font-size: 26px; line-height: 1.25; }
-    h2 { font-size: 18px; }
-    .lang-switcher { font-size: 12px; gap: 8px 12px; padding: 12px; }
-  }
+  :root{color-scheme:light;--text:#201b23;--muted:#605969;--line:#e5dfe5;--accent:#6e3584}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fcfaf8;color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif;overflow-wrap:anywhere}
+  html[lang=ko] body{word-break:keep-all}
+  .wrap{max-width:828px;margin:auto;padding:0 26px}
+  .mast{color:#fff7e8;background:radial-gradient(ellipse at 95% -8%,#573273 0,transparent 65%),radial-gradient(ellipse at 2% 15%,#52203e,transparent 50%),#100e18;padding:18px 0 40px}
+  .top,nav,footer,.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+  .top,footer{justify-content:space-between}
+  nav{gap:4px 7px;font-size:14px}
+  .brand{font-size:22px;font-weight:850;letter-spacing:-.6px}
+  a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+  a:focus-visible{outline:3px solid #d48030;outline-offset:3px}
+  .mast a{text-decoration:none;color:inherit}
+  nav a{padding:6px 7px}
+  nav a[aria-current]{background:#ffcb80;color:#231121;border-radius:9px;font-weight:700}
+  .mast a:hover{text-decoration:underline}
+  h1{font-size:clamp(30px,6vw,46px);margin:40px 0 8px;line-height:1.26;letter-spacing:-.025em}
+  h2{font-size:21px;line-height:1.45;margin:0 0 9px}
+  p{margin:6px 0 0}
+  .mast p{color:#e1d7e4}
+  .contacts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0 15px}
+  .contacts div{padding:18px 20px;border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 4px 18px #31132e05}
+  .contacts strong{display:block;color:var(--muted);font-size:14px;margin-bottom:4px}
+  .contacts a{display:inline-block;font-weight:650;margin-right:8px}
+  .tip,.operator{color:var(--muted);font-size:14px}
+  .jump{margin:24px 0 10px;gap:9px}
+  .jump a{border:1px solid #dad0df;border-radius:20px;padding:7px 14px;text-decoration:none;font-size:14px}
+  .jump a:hover{background:#f4eaf8}
+  section{padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+  section:target h2{color:var(--accent)}
+  .links{margin:11px 0 0}
+  footer{padding:24px 0 48px;font-size:14px}
+  @media(max-width:620px){.contacts{grid-template-columns:1fr;gap:10px}.wrap{padding:0 18px}.top{gap:14px}.mast{padding-bottom:30px}h1{margin-top:28px}nav{gap:3px;font-size:13px}.contacts div{padding:14px 16px}}
 </style>
 </head>
 <body>
-<main>
-  <nav class="lang-switcher" aria-label="Language"><span class="lang-label">Language:</span><span class="lang-active" aria-current="page">English</span><a href="/support/ko/" lang="ko">한국어</a><a href="/support/" hreflang="en" lang="th">ไทย (English)</a><a href="/support/" hreflang="en" lang="zh-Hans">简体中文 (English)</a><a href="/support/" hreflang="en" lang="zh-Hant">繁體中文 (English)</a></nav>
-  <header class="doc">
-    <p class="eyebrow">MangoX · Support</p>
-    <h1>MangoX Support</h1>
-    <p class="effective">Operated by NetAI Co., Ltd. (주식회사 넷아이), South Korea</p>
-  </header>
-<p>Contact us by email. Please write from an address where we can reply, and never send us passwords, tokens or full card numbers.</p>
-<div class="callout"><strong>General support:</strong> <a href="mailto:support@mangox.app">support@mangox.app</a><br /><strong>Payment enquiries:</strong> <a href="mailto:netai@netai.co.kr">netai@netai.co.kr</a> · <a href="tel:+82322644984">+82 32-264-4984</a></div>
-<h2>Sign-in and account</h2>
-<p>For a problem with LINE Login or Sign in with Apple, tell us which one you use, your device, and what the app showed. Include your MangoX display name if you know it.</p>
-<h2>Passes and payment errors</h2>
-<p>If you paid and your pass did not activate: on iPhone and iPad, open the My tab and tap “Restore purchases”; on Android, reopen the app while signed in to the same account. If that does not solve it, email us with the product name, the purchase date, and the order number from your Apple or Google receipt.</p>
-<h2>Refunds</h2>
-<p>Purchases are made through Apple or Google, and refund requests follow their procedures:</p><ul><li><strong>App Store:</strong> <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a></li><li><strong>Google Play:</strong> <a href="https://support.google.com/googleplay/answer/2479637">Google Play's refund procedure</a></li></ul>
-<p>See also our <a href="/refund-policy/">Refund &amp; Cancellation Policy</a> (Korean).</p>
-<h2>Privacy</h2>
-<p>For questions or requests about your data, read our <a href="/legal/privacy">Privacy Policy</a> and email <a href="mailto:support@mangox.app">support@mangox.app</a>.</p>
-<h2>Account deletion</h2>
-<p>When you are signed in, tap the account icon at the top right of the screen and select “Delete account”. Your request is recorded first and processed after verification; deletion is not immediate. If you cannot use the app, follow the <a href="/account-deletion">account deletion instructions</a>.</p>
-<h2>Safety</h2>
-<p>To report abusive behavior or a safety issue, use the report function in the app or email us. If you are in immediate danger, contact local emergency services first. See our <a href="/child-safety">Child Safety Standards</a>.</p>
-<h2>Operator</h2>
-<p>NetAI Co., Ltd. (주식회사 넷아이)<br />Business registration number: 467-86-03112<br />8F, Room 878, 490 Jungbong-daero, Seohae-gu, Incheon, Republic of Korea</p>
-  <footer><span>MangoX · Support</span><span><a href="/legal/privacy">Privacy Policy</a> · <a href="/legal/terms">Terms of Use</a></span></footer>
+<header class="mast"><div class="wrap">
+  <div class="top">
+    <a class="brand" href="/?lang=en" aria-label="MangoX · Home">MangoX</a>
+    <nav aria-label="Language"><a href="/support/" lang="en" hreflang="en" aria-current="page">English</a><a href="/support/ko/" lang="ko" hreflang="ko">한국어</a><a href="/support/th/" lang="th" hreflang="th">ไทย</a><a href="/support/zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="/support/zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></nav>
+  </div>
+  <h1>MangoX Support</h1>
+  <p>Get help with sign-in, passes, refunds, safety or account deletion.</p>
+</div></header>
+<main class="wrap">
+  <div class="contacts">
+    <div><strong>Email support</strong><a href="mailto:support@mangox.app">support@mangox.app</a></div>
+    <div><strong>Payment enquiries</strong><a href="mailto:netai@netai.co.kr">netai@netai.co.kr</a> <a href="tel:+82322644984">+82 32-264-4984</a></div>
+  </div>
+  <p class="tip">Use an email address where we can reply. Never send passwords, verification codes, access tokens or full card numbers.</p>
+  <nav class="jump" aria-label="MangoX Support"><a href="#signin">Sign-in</a><a href="#passes">Missing pass</a><a href="#refunds">Refunds</a><a href="#safety">Safety</a><a href="#privacy">Privacy</a><a href="#deletion">Delete account</a></nav>
+  <section id="signin"><h2>Sign-in</h2><p>Tell us which sign-in method you used, your device model and what appeared on the screen. If you remember your MangoX display name, include it.</p></section>
+  <section id="passes"><h2>Missing pass</h2><p>Sign in with the MangoX account you used to buy the pass. In 1.3.1, open the account menu and select “Restore purchases”. On Android, you can also reopen the app using the same account.</p><p>If your pass is still missing, email the product name, purchase date and order number from the store receipt. Please avoid buying the same pass again while we check.</p></section>
+  <section id="refunds"><h2>Refunds</h2><p>For in-app purchases, request a refund through the store that processed the payment.</p>
+    <div class="links"><a href="https://reportaproblem.apple.com/">App Store</a><a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play</a><a href="/refund-policy/">Refund and cancellation policy (Korean)</a></div>
+  </section>
+  <section id="safety"><h2>Safety</h2><p>Use the report or block option in MangoX, or email support. If you are in immediate danger, contact local emergency services first.</p><div class="links"><a href="/child-safety/">Child safety</a><a href="mailto:support@mangox.app">support@mangox.app</a></div></section>
+  <section id="privacy"><h2>Privacy</h2><p>To ask about your data or request changes, read the privacy policy or contact us by email.</p><div class="links"><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Service</a></div></section>
+  <section id="deletion"><h2>Delete account</h2><p>Open the account menu in the app to request deletion. If you cannot sign in, use the instructions below to email your request. We may need to verify your identity before processing it. We record and check your request before deleting your account. Deletion is not immediate.</p><div class="links"><a href="/account-deletion/">How to request account deletion →</a></div></section>
+  <section class="operator"><h2>Operator</h2><p>NetAI Co., Ltd. (주식회사 넷아이)<br />Business registration number 467-86-03112<br />8F, Room 878, 490 Jungbong-daero, Seohae-gu, Incheon, Republic of Korea</p></section>
+  <footer><a href="/?lang=en">MangoX · Home</a><a href="mailto:support@mangox.app">Contact</a></footer>
 </main>
 </body>
 </html>

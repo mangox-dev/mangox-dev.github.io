@@ -8,15 +8,16 @@
 <meta property="og:title" content="MangoX — Venue-Based Nightlife Platform" />
 <meta property="og:description" content="Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual. Operated by NetAI." />
 <meta property="og:type" content="website" />
+<link rel="canonical" href="https://www.mangox.app/" />
+<meta name="theme-color" content="#0d0b14" />
 <style>
   :root{
     --ink:#07060b; --ink2:#0d0b14;
     --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
     --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
-    --txt:#f6f2ea; --muted:#928f9b; --faint:#5f5c69;
+    --txt:#f6f2ea; --muted:#b8b5c2; --faint:#a5a1ae;
     --gold:#f5a623; --gold2:#ffc46b; --magenta:#ff3d8b; --violet:#7c3aed;
     --r:20px;
-    --hero-photo:url('/assets/hero.jpg');
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
@@ -45,14 +46,14 @@
   .nav-links{display:flex;gap:26px;font-size:14px;color:var(--muted);}
   .nav-links a:hover{color:var(--txt);}
   .nav-right{display:flex;align-items:center;gap:8px;}
-  .lang{display:flex;align-items:center;}
-  .lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:800;letter-spacing:.04em;
+  .lang{display:flex;align-items:center;gap:1px;}
+  .lang button{min-width:30px;min-height:33px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:800;letter-spacing:.04em;
     padding:6px 7px;cursor:pointer;border-radius:8px;line-height:1;}
   .lang button.on{color:var(--ink);background:var(--gold2);}
   .lang button:hover{color:var(--txt);}
   .lang button.on:hover{color:var(--ink);}
   .nav-cta{font-size:13px;font-weight:700;background:var(--txt);color:var(--ink);padding:8px 15px;border-radius:11px;white-space:nowrap;}
-  @media(max-width:760px){.nav-links{display:none;}}
+  @media(max-width:980px){.nav-links{display:none;}}
   @media(max-width:430px){.lang button{padding:5px 5px;font-size:11px;}.nav-cta{padding:7px 11px;font-size:12px;}.brand .by{display:none;}}
 
   section{padding:108px 0;position:relative;}
@@ -63,8 +64,8 @@
   .lead{color:var(--muted);font-size:clamp(15px,2.3vw,18px);max-width:580px;}
 
   /* HERO */
-  .hero{padding:118px 0 96px;min-height:92vh;display:flex;align-items:center;
-    background-image:var(--hero-photo,none);background-size:cover;background-position:center;}
+  .hero{padding:74px 0 80px;min-height:calc(92vh - 60px);display:flex;align-items:center;
+    background:radial-gradient(ellipse at 78% 58%,rgba(124,58,237,.13),transparent 46%);}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;width:100%;}
   .hero h1{font-size:clamp(64px,13vw,128px);font-weight:900;letter-spacing:-.05em;line-height:.9;
     background:linear-gradient(168deg,#fff 18%,var(--gold2) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -99,7 +100,7 @@
   .scr-pad{padding:14px 14px 18px;}
   .scr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
   .scr-top .v{font-size:12px;font-weight:700;color:var(--gold2);}
-  .scr-top .live{font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--magenta);padding:3px 8px;border-radius:999px;}
+  .scr-top .live{font-size:11px;font-weight:700;color:#100e18;background:var(--gold2);padding:3px 8px;border-radius:999px;}
   .scr-h{font-size:13px;font-weight:800;letter-spacing:-.01em;margin-bottom:11px;}
   .rrow{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
   .rrow .rk{width:15px;font-size:11px;font-weight:800;color:var(--gold);}
@@ -111,7 +112,10 @@
   .sc{font-size:11px;font-weight:700;color:var(--muted);width:30px;text-align:right;}
   .scr-sub{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin:-4px 0 14px;}
   .roster{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;justify-items:center;padding:6px 0;}
-  .roster .av{width:52px;height:52px;}
+  .roster .av{width:62px;height:62px;display:grid;place-items:center;}
+  .roster .av::after{content:"";width:100%;height:100%;border-radius:50%;
+    background:radial-gradient(circle at 50% 37%,#1a1427 20%,transparent 21%),radial-gradient(ellipse 41% 40% at 50% 100%,#1a1427 96%,transparent 97%);}
+  .roster .av:last-child{background:linear-gradient(145deg,#27bfd4,#6234bc);}
   .spot{margin-top:13px;padding:11px;border-radius:14px;border:1px solid var(--line);
     background:linear-gradient(135deg,rgba(245,166,35,.16),rgba(124,58,237,.16));}
   .spot .l{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--gold2);}
@@ -145,16 +149,12 @@
   .fc h4{font-size:17px;font-weight:800;margin:12px 0 5px;letter-spacing:-.01em;}
   .fc p{color:var(--muted);font-size:13.5px;}
 
-  .cmp{margin-top:42px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);}
-  .cmp-head{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;background:var(--panel2);border-bottom:1px solid var(--line);}
-  .cmp-head div{padding:16px 14px;font-size:13px;font-weight:800;letter-spacing:.02em;}
-  .cmp-head div.col{text-align:center;color:var(--gold2);}
-  .cmp-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border-bottom:1px solid var(--line);}
-  .cmp-row:last-child{border-bottom:0;}
-  .cmp-row .cap{padding:15px 14px;font-size:14px;color:var(--txt);}
-  .cmp-row .cell{padding:15px 14px;text-align:center;font-size:15px;font-weight:700;}
-  .yes{color:var(--gold2);}
-  .no{color:var(--faint);}
+  .passes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;}
+  .pass{padding:22px 24px;border-top:2px solid var(--gold2);background:var(--panel);border-radius:0 0 16px 16px;}
+  .pass:nth-child(2){border-color:#ae8bfe;}
+  .pass:nth-child(3){border-color:#ff79b0;}
+  .pass h3{font-size:20px;margin-bottom:9px;}
+  .pass p{font-size:15px;color:var(--muted);}
   .cmp-note{margin-top:16px;color:var(--muted);font-size:14px;font-style:italic;}
 
   .map{margin-top:42px;border:1px solid var(--line);border-radius:24px;overflow:hidden;
@@ -194,33 +194,47 @@
   .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;}
   .foot-grid .name{font-size:26px;font-weight:900;letter-spacing:-.02em;}
   .foot-grid .op{color:var(--muted);font-size:14px;margin-top:8px;}
-  .foot-right{text-align:right;}
+  .foot-right{text-align:right;max-width:100%;}
   .foot-right a.mail{font-size:18px;font-weight:700;color:var(--gold2);}
-  .foot-links{display:flex;gap:20px;justify-content:flex-end;margin-top:14px;font-size:14px;color:var(--muted);}
+  .foot-links{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:flex-end;margin-top:14px;font-size:14px;color:var(--muted);}
   .foot-links a:hover{color:var(--txt);}
   .copy{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;}
 
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
-  .reveal.in{opacity:1;transform:none;}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
+  .motion .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+  .motion .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){.motion .reveal{opacity:1;transform:none;transition:none;}html{scroll-behavior:auto;}}
 
   @media(max-width:880px){
     .hero-grid{grid-template-columns:1fr;gap:40px;}
-    .phone-stage{order:-1;}
+    .hero{padding:52px 0 62px;min-height:0;}.hero-grid{max-width:640px;}
     .steps,.feat,.safe-grid,.map-grid{grid-template-columns:1fr;}
     .feat{grid-template-columns:repeat(2,1fr);}
     .safe-grid{grid-template-columns:repeat(2,1fr);}
     .vcard{border-right:0;border-bottom:1px solid var(--line);}
     .vcard:last-child{border-bottom:0;}
     section{padding:84px 0;}
-    .cmp-head,.cmp-row{grid-template-columns:1.4fr .9fr .9fr .9fr;}
-    .cmp-head div,.cmp-row .cap,.cmp-row .cell{padding:12px 8px;font-size:12.5px;}
+    .passes{grid-template-columns:1fr;}
     .foot-grid{flex-direction:column;}.foot-right{text-align:left;}.foot-links{justify-content:flex-start;}
   }
   @media(max-width:520px){
     .feat{grid-template-columns:1fr;}
     .hero h1{font-size:clamp(56px,18vw,80px);}
   }
+  :focus-visible{outline:3px solid var(--gold2);outline-offset:4px;}
+  #get,section[id],footer[id]{scroll-margin-top:100px;}
+  .hero-grid>div,.phone-stage,.nav-right{min-width:0;}
+  .lang button{min-height:38px;}
+  .help-links a{padding-block:6px;}
+  .foot-links a{line-height:1.6;}
+  .hero .triad{gap:8px 14px;}
+  .help-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:22px;}
+  .help-links a{font-size:14px;color:var(--gold2);text-decoration:underline;text-underline-offset:4px;}
+  .help-links a:hover{color:var(--txt);}
+  .foot-links a{padding-block:4px;}
+  .hero .tag, .lead, .pass p, .step p{line-height:1.65;}
+  :lang(ko) body{word-break:keep-all;overflow-wrap:anywhere;}
+  :lang(th) h2,:lang(ko) h2,:lang(zh) h2{line-height:1.25;}
+  @media(max-width:530px){.brand .by{display:none;}.nav-in.wrap{padding-inline:14px;}.nav-in{gap:5px;}.lang button{min-width:33px;}.nav-cta{display:none;}.hero{padding-top:40px;}.steps,.feat,.map-grid,.safe-grid{gap:12px;}.hero .sub{font-size:13px;}.safe-grid{grid-template-columns:1fr;}.vcard{padding:22px;}.hero .triad{font-size:clamp(16px,4.8vw,22px);gap:8px 12px;}.hero .tag{font-size:16px;}section{padding:56px 0;}}
 </style>
 </head>
 <body>
@@ -235,13 +249,15 @@
       <a href="#timeline" data-i18n="nav.night">The night</a>
       <a href="#venues" data-i18n="nav.venues">Venues</a>
       <a href="#safety" data-i18n="nav.safety">Safety</a>
+      <a href="/support/" data-local-route="/support" data-i18n="fo.support">Help &amp; support</a>
     </div>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="ko">KO</button>
-        <button type="button" data-lang="th">TH</button>
-        <button type="button" data-lang="zh">ZH</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" lang="ko" aria-label="한국어" aria-pressed="false">KO</button>
+        <button type="button" data-lang="th" lang="th" aria-label="ไทย" aria-pressed="false">TH</button>
+        <button type="button" data-lang="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">简</button>
+        <button type="button" data-lang="zh-hant" lang="zh-Hant" aria-label="繁體中文" aria-pressed="false">繁</button>
       </div>
       <a class="nav-cta" href="#get" data-i18n="nav.cta">App info</a>
     </div>
@@ -264,15 +280,19 @@
         </div>
         <p class="store-note" data-i18n="hero.release">Downloads open as version 1.3.1 is released on each store.</p>
       </div>
+      <div class="help-links">
+        <a href="/support/" data-local-route="/support" data-i18n="fo.support">Help &amp; support</a>
+        <a href="/account-deletion/" data-local-route="/account-deletion" data-i18n="fo.delete">Delete account</a>
+      </div>
       <span class="chip" data-i18n="hero.adults">Adults Only</span>
     </div>
     <div class="phone-stage reveal in">
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="scr-pad">
-          <div class="scr-top"><span class="v">Hollywood Pattaya</span><span class="live">LIVE</span></div>
-          <div class="scr-h">Tonight · Session A</div>
-          <div class="scr-sub">LIVE NOW · 4 in venue</div>
+          <div class="scr-top"><span class="v">Hollywood Pattaya</span><span class="live" data-i18n="preview.title">Preview</span></div>
+          <div class="scr-h" data-i18n="preview.slot">Tonight · Session A</div>
+          <div class="scr-sub" data-i18n="preview.caption">Sample profiles</div>
           <div class="roster"><span class="av"></span><span class="av b"></span><span class="av c"></span><span class="av"></span></div>
         </div>
       </div></div>
@@ -287,9 +307,9 @@
     <h2 data-i18n="how.h2">Three steps inside the venue.</h2>
     <p class="lead" data-i18n="how.lead">A simple loop built for a real night out — check in on location, show interest in people you like, and connect only when interest is mutual.</p></div>
     <div class="steps">
-      <div class="step reveal"><div class="k">STEP 01</div><div class="ic">📍</div><h3 data-i18n="how.s1h">Check In</h3><p data-i18n="how.s1p">Arrive at a participating venue and check in on location to enter the night's session.</p></div>
-      <div class="step reveal"><div class="k">STEP 02</div><div class="ic">⭐</div><h3 data-i18n="how.s2h">Connect</h3><p data-i18n="how.s2p">Send Hearts, Star and Pick3 to people you're interested in. They are private signals between the two of you.</p></div>
-      <div class="step reveal"><div class="k">STEP 03</div><div class="ic">🔗</div><h3 data-i18n="how.s3h">Connect</h3><p data-i18n="how.s3p">A connection becomes available only after mutual interest — never before.</p></div>
+      <div class="step reveal"><div class="k">STEP 01</div><div class="ic" aria-hidden="true">📍</div><h3 data-i18n="how.s1h">Check In</h3><p data-i18n="how.s1p">Arrive at a participating venue and check in on location to enter the night's session.</p></div>
+      <div class="step reveal"><div class="k">STEP 02</div><div class="ic" aria-hidden="true">⭐</div><h3 data-i18n="how.s2h">Show interest</h3><p data-i18n="how.s2p">Use a Heart, Star or Pick3 to show someone you’re interested.</p></div>
+      <div class="step reveal"><div class="k">STEP 03</div><div class="ic" aria-hidden="true">🔗</div><h3 data-i18n="how.s3h">Connect</h3><p data-i18n="how.s3p">Exchange LINE details only when both of you agree to share them.</p></div>
     </div>
     <p class="note reveal" data-i18n-html="how.note"><strong>No in-app chat.</strong><br>Connections are available only after mutual interest.</p>
   </div>
@@ -300,7 +320,7 @@
   <div class="wrap">
     <div class="reveal"><div class="eyebrow" data-i18n="tl.eb">The night, hour by hour</div>
     <h2 data-i18n="tl.h2">One venue. One night. Five moments.</h2>
-    <p class="lead" data-i18n="tl.lead">MangoX runs on the venue's own clock — from the start of the Night session to its end.</p></div>
+    <p class="lead" data-i18n="tl.lead">A sample schedule in local time. Check the app for the times at your venue.</p></div>
     <div class="tl">
       <div class="tl-row reveal"><div class="t">21:00</div><div class="e" data-i18n="tl.e1">Check In</div><div class="d" data-i18n="tl.d1">Doors open. Guests check in and the session begins.</div></div>
       <div class="tl-row reveal"><div class="t">22:00</div><div class="e" data-i18n="tl.e2">Session live</div><div class="d" data-i18n="tl.d2">Hearts, Star and Pick3 open inside the club.</div></div>
@@ -317,12 +337,12 @@
     <div class="reveal"><div class="eyebrow" data-i18n="fe.eb">What's inside</div>
     <h2 data-i18n="fe.h2">Built for the room.</h2></div>
     <div class="feat">
-      <div class="fc reveal"><div class="e">👥</div><h4 data-i18n="fe.f1h">Live roster</h4><p data-i18n="fe.f1p">See who is taking part tonight, in no particular order.</p></div>
-      <div class="fc reveal"><div class="e">⭐</div><h4 data-i18n="fe.f2h">Seat map</h4><p data-i18n="fe.f2p">Pick your zone so others in the club know where you are.</p></div>
-      <div class="fc reveal"><div class="e">👀</div><h4 data-i18n="fe.f3h">Viewer Mode</h4><p data-i18n="fe.f3p">Watch the night unfold from anywhere — privately.</p></div>
-      <div class="fc reveal"><div class="e">🎯</div><h4 data-i18n="fe.f4h">Pick3</h4><p data-i18n="fe.f4p">Choose up to three people you're most interested in tonight — a private signal to each of them.</p></div>
-      <div class="fc reveal"><div class="e">❤️</div><h4 data-i18n="fe.f5h">Hearts</h4><p data-i18n="fe.f5p">Send interest quietly — revealed only on a mutual match.</p></div>
-      <div class="fc reveal"><div class="e">🌅</div><h4 data-i18n="fe.f6h">Day View</h4><p data-i18n="fe.f6p">During the day, see some of last night's members at a club you choose (view only).</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">👥</div><h4 data-i18n="fe.f1h">Live roster</h4><p data-i18n="fe.f1p">See who is taking part tonight, in no particular order.</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">⭐</div><h4 data-i18n="fe.f2h">Seat map</h4><p data-i18n="fe.f2p">Pick your zone so others in the club know where you are.</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">🎲</div><h4 data-i18n="fe.f3h">Club games</h4><p data-i18n="fe.f3p">Open the games menu to see which games are available at your club.</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">🎯</div><h4 data-i18n="fe.f4h">Pick3</h4><p data-i18n="fe.f4p">Choose up to three people you're most interested in tonight — a private signal to each of them.</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">❤️</div><h4 data-i18n="fe.f5h">Hearts</h4><p data-i18n="fe.f5p">Tap the heart to let someone know you’re interested.</p></div>
+      <div class="fc reveal"><div class="e" aria-hidden="true">🌅</div><h4 data-i18n="fe.f6h">Day View</h4><p data-i18n="fe.f6p">During the day, see some of last night's members at a club you choose (view only).</p></div>
     </div>
   </div>
 </section>
@@ -330,20 +350,15 @@
 <!-- VIEWER MODE -->
 <section id="viewer">
   <div class="wrap">
-    <div class="reveal"><div class="eyebrow" data-i18n="vm.eb">Viewer Mode</div>
-    <h2 data-i18n="vm.h2">Watch, or take part. Your choice.</h2>
-    <p class="lead" data-i18n="vm.lead">Anyone can follow the night with View Mode. Only checked-in members can take part in the room.</p></div>
-    <div class="cmp reveal">
-      <div class="cmp-head">
-        <div data-i18n="vm.cap">Capability</div><div class="col" data-i18n="vm.viewer">View Mode Basic</div><div class="col" data-i18n="vm.vip">View Mode Plus</div><div class="col" data-i18n="vm.player">Play Pass</div>
-      </div>
-      <div class="cmp-row"><div class="cap" data-i18n="vm.r1">See tonight's members</div><div class="cell yes">✓</div><div class="cell yes">✓</div><div class="cell yes">✓</div></div>
-      <div class="cmp-row"><div class="cap" data-i18n="vm.r2">Larger profile photos</div><div class="cell no">–</div><div class="cell yes">✓</div><div class="cell yes">✓</div></div>
-      <div class="cmp-row"><div class="cap" data-i18n="vm.r3">Seat map</div><div class="cell no">–</div><div class="cell no">–</div><div class="cell yes">✓</div></div>
-      <div class="cmp-row"><div class="cap" data-i18n="vm.r4">Take part inside the club</div><div class="cell no">–</div><div class="cell no">–</div><div class="cell yes">✓</div></div>
-      <div class="cmp-row"><div class="cap" data-i18n="vm.r5">Send Hearts, Star &amp; Pick3</div><div class="cell no">–</div><div class="cell no">–</div><div class="cell yes">✓</div></div>
+    <div class="reveal"><div class="eyebrow" data-i18n="vm.eb">Passes</div>
+    <h2 data-i18n="vm.h2">Choose how to join in.</h2>
+    <p class="lead" data-i18n="vm.lead">Day View is separate from both Night View and Play Pass. Check the venue and validity period before you buy.</p></div>
+    <div class="passes reveal">
+      <article class="pass"><h3>Day View</h3><p data-i18n="vm.day">During the day, view selected profiles from the previous night at your chosen venue.</p></article>
+      <article class="pass"><h3>Night View</h3><p data-i18n="vm.night">View the current night session at a selected club without joining as a participant.</p></article>
+      <article class="pass"><h3>Play Pass</h3><p data-i18n="vm.play">Check in at the venue to take part in the night session and send Hearts, Star and Pick3.</p></article>
     </div>
-    <p class="cmp-note reveal" data-i18n="vm.note">Participants don't see a list of who is viewing.</p>
+    <p class="cmp-note reveal" data-i18n="vm.note">Available passes, upgrades and prices appear in the app.</p>
   </div>
 </section>
 
@@ -354,12 +369,12 @@
     <h2 data-i18n="vn.h2">One platform. Multiple nightlife venues.</h2></div>
     <div class="map reveal">
       <div class="map-grid">
-        <div class="vcard"><div class="pin">📍</div><h4>Hollywood</h4><div class="s" data-i18n="vn.v1s">Pattaya, Thailand</div><span class="badge live" data-i18n="vn.live">LIVE</span></div>
-        <div class="vcard"><div class="pin">📍</div><h4>Panda</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div><span class="badge live" data-i18n="vn.live">LIVE</span></div>
-        <div class="vcard"><div class="pin">📍</div><h4>World House</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div><span class="badge live" data-i18n="vn.live">LIVE</span></div>
-        <div class="vcard"><div class="pin">📍</div><h4>MYST Club</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div><span class="badge live" data-i18n="vn.live">LIVE</span></div>
+        <div class="vcard"><div class="pin">📍</div><h4>Hollywood</h4><div class="s" data-i18n="vn.v1s">Pattaya, Thailand</div></div>
+        <div class="vcard"><div class="pin">📍</div><h4>Panda</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div></div>
+        <div class="vcard"><div class="pin">📍</div><h4>World House</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div></div>
+        <div class="vcard"><div class="pin">📍</div><h4>MYST Club</h4><div class="s" data-i18n="vn.v2s">Nightlife venue</div></div>
       </div>
-      <div class="map-tag" data-i18n="vn.tag">More partner venues joining through 2026.</div>
+      <div class="map-tag" data-i18n="vn.tag">Check the app for participating venues and current hours.</div>
     </div>
   </div>
 </section>
@@ -367,14 +382,14 @@
 <!-- SAFETY -->
 <section id="safety">
   <div class="wrap">
-    <div class="reveal"><div class="eyebrow" data-i18n="sf.eb">Safety & privacy</div>
-    <h2 data-i18n="sf.h2">Designed with boundaries in mind.</h2>
-    <p class="lead" data-i18n="sf.lead">MangoX keeps interaction structured and private by design.</p></div>
+    <div class="reveal"><div class="eyebrow" data-i18n="sf.eb">Safety &amp; privacy</div>
+    <h2 data-i18n="sf.h2">You choose when to connect.</h2>
+    <p class="lead" data-i18n="sf.lead">Share your LINE details only when you both agree. You can report or block someone in the app.</p></div>
     <div class="safe-grid">
-      <div class="sf reveal"><div class="ic">🚫</div><h4 data-i18n="sf.s1">No in-app chat</h4></div>
-      <div class="sf reveal"><div class="ic">🤝</div><h4 data-i18n="sf.s3">Mutual interest required</h4></div>
-      <div class="sf reveal"><div class="ic">🛡️</div><h4 data-i18n="sf.s4">Viewer privacy protected</h4></div>
-      <div class="sf reveal"><div class="ic">📍</div><h4 data-i18n="sf.s5">Real Venue Experience</h4></div>
+      <div class="sf reveal"><div class="ic" aria-hidden="true">🚫</div><h4 data-i18n="sf.s1">No in-app chat</h4></div>
+      <div class="sf reveal"><div class="ic" aria-hidden="true">🤝</div><h4 data-i18n="sf.s3">Mutual interest required</h4></div>
+      <div class="sf reveal"><div class="ic" aria-hidden="true">🛡️</div><h4 data-i18n="sf.s4">Report or block</h4></div>
+      <div class="sf reveal"><div class="ic" aria-hidden="true">📍</div><h4 data-i18n="sf.s5">On-site check-in</h4></div>
     </div>
     <p class="safe-foot reveal" data-i18n="sf.foot">Adults only · Connections handled through external services after mutual interest.</p>
   </div>
@@ -407,8 +422,11 @@
       <div class="foot-right">
         <a class="mail" href="mailto:support@mangox.app">support@mangox.app</a>
         <div class="foot-links">
-          <a href="/legal/privacy" data-i18n="fo.privacy">Privacy Policy</a>
-          <a href="/legal/terms" data-i18n="fo.terms">Terms of Service</a>
+          <a href="/support/" data-local-route="/support" data-i18n="fo.support">Help &amp; support</a>
+          <a href="/account-deletion/" data-local-route="/account-deletion" data-i18n="fo.delete">Delete account</a>
+          <a href="/child-safety/" data-local-route="/child-safety" data-i18n="fo.child">Child safety</a>
+          <a href="/legal/privacy/" data-local-route="/legal/privacy" data-i18n="fo.privacy">Privacy Policy</a>
+          <a href="/legal/terms/" data-local-route="/legal/terms" data-i18n="fo.terms">Terms of Service</a>
         </div>
       </div>
     </div>
@@ -418,178 +436,517 @@
 
 <script>
   var I18N = {
-    en:{
-      "nav.how":"How it works","nav.night":"The night","nav.venues":"Venues","nav.safety":"Safety","nav.cta":"App info",
-      "hero.sub":"Venue-Based Nightlife Platform","hero.t1":"Discover.","hero.t2":"Watch.","hero.t3":"Connect.",
-      "hero.tag":"Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual.","hero.platforms":"Supported platforms","hero.release":"Downloads open as version 1.3.1 is released on each store.","hero.adults":"Adults Only",
-      "how.eb":"How MangoX works","how.h2":"Three steps inside the venue.","how.lead":"A simple loop built for a real night out — check in on location, show interest in people you like, and connect only when interest is mutual.",
-      "how.s1h":"Check In","how.s1p":"Arrive at a participating venue and check in on location to enter the night's session.",
-      "how.s2h":"Connect","how.s2p":"Send Hearts, Star and Pick3 to people you're interested in. They are private signals between the two of you.",
-      "how.s3h":"Connect","how.s3p":"A connection becomes available only after mutual interest — never before.",
-      "how.note":"<strong>No in-app chat.</strong><br>Connections are available only after mutual interest.",
-      "tl.eb":"The night, hour by hour","tl.h2":"One venue. One night. Five moments.","tl.lead":"MangoX runs on the venue's own clock — from the start of the Night session to its end.",
-      "tl.e1":"Check In","tl.d1":"Doors open. Guests check in and the session begins.",
-      "tl.e2":"Session live","tl.d2":"Hearts, Star and Pick3 open inside the club.",
-      "tl.e3":"Session B","tl.d3":"The room resets into the next session as the night peaks.",
-      "tl.e4":"Session C","tl.d4":"Final session — last chance to connect before close.",
-      "tl.e5":"Night session ends","tl.d5":"The night session ends.",
-      "fe.eb":"What's inside","fe.h2":"Built for the room.",
-      "fe.f1h":"Live roster","fe.f1p":"See who is taking part tonight, in no particular order.",
-      "fe.f2h":"Seat map","fe.f2p":"Pick your zone so others in the club know where you are.",
-      "fe.f3h":"Viewer Mode","fe.f3p":"Watch the night unfold from anywhere — privately.",
-      "fe.f4h":"Pick3","fe.f4p":"Choose up to three people you're most interested in tonight — a private signal to each of them.",
-      "fe.f5h":"Hearts","fe.f5p":"Send interest quietly — revealed only on a mutual match.",
-      "fe.f6h":"Day View","fe.f6p":"During the day, see some of last night's members at a club you choose (view only).",
-      "vm.eb":"Viewer Mode","vm.h2":"Watch, or take part. Your choice.","vm.lead":"Anyone can follow the night with View Mode. Only checked-in members can take part in the room.",
-      "vm.cap":"Capability","vm.viewer":"View Mode Basic","vm.vip":"View Mode Plus","vm.player":"Play Pass",
-      "vm.r1":"See tonight's members","vm.r2":"Larger profile photos","vm.r3":"Seat map","vm.r4":"Take part inside the club","vm.r5":"Send Hearts, Star & Pick3",
-      "vm.note":"Participants don't see a list of who is viewing.",
-      "vn.eb":"Multi-venue platform","vn.h2":"One platform. Multiple nightlife venues.","vn.v1s":"Pattaya, Thailand","vn.v2s":"Nightlife venue","vn.live":"LIVE","vn.tag":"More partner venues joining through 2026.",
-      "sf.eb":"Safety & privacy","sf.h2":"Designed with boundaries in mind.","sf.lead":"MangoX keeps interaction structured and private by design.",
-      "sf.s1":"No in-app chat","sf.s3":"Mutual interest required","sf.s4":"Viewer privacy protected","sf.s5":"Real Venue Experience",
-      "sf.foot":"Adults only · Connections handled through external services after mutual interest.",
-      "ab.eb":"About the operator","ab.m1":"South Korea","ab.m2":"Technology Company","ab.m3":"Operator of MangoX",
-      "ab.net":"NetAI is a South Korea-based technology company building digital platforms for venue-based entertainment and real-world social participation.","ab.p1":"MangoX is a venue-based social app for adults at supported nightlife clubs.","ab.own":"MangoX is a product and service owned and operated by NetAI.","ab.p3":"Operated from South Korea.",
-      "fo.op1":"Operated by NetAI","fo.op2":"South Korea","fo.privacy":"Privacy Policy","fo.terms":"Terms of Service","fo.copy":"© 2026 NetAI. MangoX is a product and service owned and operated by NetAI."
-    },
-    ko:{
-      "nav.how":"이용 방법","nav.night":"그날 밤","nav.venues":"참여 클럽","nav.safety":"안전","nav.cta":"앱 안내",
-      "hero.sub":"베뉴 기반 나이트라이프 플랫폼","hero.t1":"발견.","hero.t2":"관전.","hero.t3":"연결.",
-      "hero.tag":"파타야의 밤 — 지원 클럽에서 체크인하고, 관심을 보내고, 서로 관심이 있으면 LINE으로 연결하세요.","hero.platforms":"지원 플랫폼","hero.release":"각 스토어에서 1.3.1이 출시되면 다운로드할 수 있습니다.","hero.adults":"성인 전용",
-      "how.eb":"이용 방법","how.h2":"클럽 안에서, 세 단계.","how.lead":"실제로 즐기는 밤을 위한 단순한 흐름 — 현장에서 체크인하고, 마음에 드는 사람에게 관심을 보내고, 서로 관심이 있을 때만 연결됩니다.",
-      "how.s1h":"체크인","how.s1p":"참여 클럽에 도착해 현장에서 체크인하면 그날 밤 세션이 시작됩니다.",
-      "how.s2h":"관심 보내기","how.s2p":"관심 있는 사람에게 하트, Star, Pick3를 보내세요. 두 사람 사이의 비공개 신호입니다.",
-      "how.s3h":"연결","how.s3p":"서로 관심이 확인된 뒤에만 연결이 열립니다.",
-      "how.note":"<strong>앱 내 채팅 없음.</strong><br>연결은 상호 관심이 있을 때만 가능합니다.",
-      "tl.eb":"시간대별로 보는 하룻밤","tl.h2":"한 클럽, 하룻밤, 다섯 순간.","tl.lead":"MangoX는 클럽의 시계에 맞춰 흐릅니다 — 나이트 세션 시작부터 종료까지.",
-      "tl.e1":"체크인","tl.d1":"문이 열리고, 게스트가 체크인하며 세션이 시작됩니다.",
-      "tl.e2":"세션 시작","tl.d2":"클럽 안에서 하트, Star, Pick3를 사용할 수 있습니다.",
-      "tl.e3":"세션 B","tl.d3":"밤이 무르익으며 다음 세션으로 전환됩니다.",
-      "tl.e4":"세션 C","tl.d4":"마지막 세션 — 마감 전 마지막 연결 기회.",
-      "tl.e5":"나이트 세션 종료","tl.d5":"그날 밤의 세션이 끝납니다.",
-      "fe.eb":"주요 기능","fe.h2":"현장을 위해 만들었습니다.",
-      "fe.f1h":"라이브 참가자","fe.f1p":"오늘 밤 참여 중인 사람을 순서 구분 없이 확인하세요.",
-      "fe.f2h":"좌석 지도","fe.f2p":"구역을 선택하면 클럽 안의 다른 참가자가 내 위치를 알 수 있습니다.",
-      "fe.f3h":"관전 모드","fe.f3p":"어디서든, 조용히 그날 밤을 관전하세요.",
-      "fe.f4h":"Pick3","fe.f4p":"오늘 밤 가장 관심 있는 사람을 최대 3명까지 고르세요 — 각자에게만 전해지는 비공개 신호입니다.",
-      "fe.f5h":"하트","fe.f5p":"조용히 관심을 보내고, 매칭될 때만 공개됩니다.",
-      "fe.f6h":"Day View","fe.f6p":"낮 시간에 선택한 클럽의 어젯밤 멤버 일부를 볼 수 있습니다(보기 전용).",
-      "vm.eb":"관전 모드","vm.h2":"지켜보거나, 참여하거나.","vm.lead":"누구나 View Mode로 그날 밤을 지켜볼 수 있습니다. 현장에서 체크인한 멤버만 참여할 수 있습니다.",
-      "vm.cap":"기능","vm.viewer":"View Mode Basic","vm.vip":"View Mode Plus","vm.player":"Play Pass",
-      "vm.r1":"오늘 밤 멤버 보기","vm.r2":"프로필 사진 크게 보기","vm.r3":"좌석 지도","vm.r4":"클럽 안에서 참여","vm.r5":"하트 · Star · Pick3 보내기",
-      "vm.note":"참가자에게는 관전자 목록이 표시되지 않습니다.",
-      "vn.eb":"멀티 베뉴 플랫폼","vn.h2":"하나의 플랫폼, 여러 나이트라이프 클럽.","vn.v1s":"파타야, 태국","vn.v2s":"나이트라이프 클럽","vn.live":"라이브","vn.tag":"2026년에 더 많은 파트너 클럽이 합류합니다.",
-      "sf.eb":"안전과 프라이버시","sf.h2":"경계를 염두에 두고 설계했습니다.","sf.lead":"MangoX는 상호작용을 구조적이고 사적으로 유지합니다.",
-      "sf.s1":"앱 내 채팅 없음","sf.s3":"상호 관심 필요","sf.s4":"관전자 프라이버시 보호","sf.s5":"실제 클럽 현장 경험",
-      "sf.foot":"성인 전용 · 연결은 상호 관심 후 외부 서비스를 통해 처리됩니다.",
-      "ab.eb":"운영사 소개","ab.m1":"대한민국","ab.m2":"기술 기업","ab.m3":"MangoX 운영사",
-      "ab.net":"NetAI는 한국에 기반을 둔 기술 회사로, 오프라인 장소 기반 엔터테인먼트와 실제 현장 참여형 소셜 플랫폼을 개발합니다.","ab.p1":"MangoX는 지원 나이트라이프 클럽에서 이용하는 성인 대상 장소 기반 소셜 앱입니다.","ab.own":"MangoX는 NetAI가 소유하고 운영하는 제품 및 서비스입니다.","ab.p3":"대한민국에서 운영됩니다.",
-      "fo.op1":"NetAI 운영","fo.op2":"대한민국","fo.privacy":"개인정보처리방침","fo.terms":"이용약관","fo.copy":"© 2026 NetAI. MangoX는 NetAI가 소유하고 운영하는 제품 및 서비스입니다."
-    },
-    th:{
-      "nav.how":"วิธีใช้งาน","nav.night":"ค่ำคืน","nav.venues":"สถานที่","nav.safety":"ความปลอดภัย","nav.cta":"ข้อมูลแอป",
-      "hero.sub":"แพลตฟอร์มไนต์ไลฟ์ประจำสถานที่","hero.t1":"ค้นพบ.","hero.t2":"ชม.","hero.t3":"เชื่อมต่อ.",
-      "hero.tag":"ค่ำคืนในพัทยา — เช็คอินที่คลับที่รองรับ ส่งความสนใจ และเชื่อมต่อทาง LINE เมื่อสนใจกันทั้งสองฝ่าย","hero.platforms":"แพลตฟอร์มที่รองรับ","hero.release":"ดาวน์โหลดเวอร์ชัน 1.3.1 ได้เมื่อเปิดให้บริการในแต่ละสโตร์","hero.adults":"สำหรับผู้ใหญ่เท่านั้น",
-      "how.eb":"วิธีการทำงานของ MangoX","how.h2":"สามขั้นตอนภายในสถานที่","how.lead":"ขั้นตอนง่าย ๆ สำหรับค่ำคืนจริง — เช็คอินที่สถานที่ ส่งความสนใจให้คนที่คุณชอบ และเชื่อมต่อเมื่อสนใจกันทั้งสองฝ่ายเท่านั้น",
-      "how.s1h":"เช็คอิน","how.s1p":"มาถึงสถานที่ที่ร่วมรายการแล้วเช็คอินเพื่อเข้าสู่เซสชันของค่ำคืนนั้น",
-      "how.s2h":"ส่งความสนใจ","how.s2p":"ส่ง Heart, Star และ Pick3 ให้คนที่คุณสนใจ เป็นสัญญาณส่วนตัวระหว่างคุณสองคน",
-      "how.s3h":"เชื่อมต่อ","how.s3p":"การเชื่อมต่อจะเปิดเมื่อทั้งสองฝ่ายสนใจกันแล้วเท่านั้น",
-      "how.note":"<strong>ไม่มีแชทในแอป</strong><br>การเชื่อมต่อมีให้เมื่อทั้งสองฝ่ายสนใจกันเท่านั้น",
-      "tl.eb":"ค่ำคืน ทีละชั่วโมง","tl.h2":"หนึ่งสถานที่ หนึ่งค่ำคืน ห้าช่วงเวลา","tl.lead":"MangoX ดำเนินตามเวลาของสถานที่ — ตั้งแต่เซสชันกลางคืนเริ่มจนสิ้นสุด",
-      "tl.e1":"เช็คอิน","tl.d1":"ประตูเปิด แขกเช็คอินและเซสชันเริ่มต้น",
-      "tl.e2":"เซสชันเริ่ม","tl.d2":"ใช้ Heart, Star และ Pick3 ได้ภายในคลับ",
-      "tl.e3":"เซสชัน B","tl.d3":"ห้องรีเซ็ตสู่เซสชันถัดไปเมื่อค่ำคืนถึงจุดพีก",
-      "tl.e4":"เซสชัน C","tl.d4":"เซสชันสุดท้าย — โอกาสสุดท้ายในการเชื่อมต่อก่อนปิด",
-      "tl.e5":"เซสชันกลางคืนสิ้นสุด","tl.d5":"เซสชันของคืนนี้สิ้นสุดลง",
-      "fe.eb":"ฟีเจอร์","fe.h2":"สร้างมาเพื่อห้องนั้น",
-      "fe.f1h":"ผู้เข้าร่วมสด","fe.f1p":"ดูว่าใครเข้าร่วมคืนนี้ โดยไม่มีการเรียงลำดับ",
-      "fe.f2h":"ผังที่นั่ง","fe.f2p":"เลือกโซนของคุณเพื่อให้คนในคลับรู้ว่าคุณอยู่ตรงไหน",
-      "fe.f3h":"โหมดผู้ชม","fe.f3p":"ชมค่ำคืนได้จากทุกที่ อย่างเป็นส่วนตัว",
-      "fe.f4h":"Pick3","fe.f4p":"เลือกคนที่คุณสนใจที่สุดคืนนี้ได้สูงสุด 3 คน — เป็นสัญญาณส่วนตัวถึงแต่ละคน",
-      "fe.f5h":"Hearts","fe.f5p":"ส่งความสนใจอย่างเงียบ ๆ เผยเมื่อตรงกันเท่านั้น",
-      "fe.f6h":"Day View","fe.f6p":"ในช่วงกลางวัน ดูสมาชิกบางส่วนของเมื่อคืนในคลับที่คุณเลือก (ดูอย่างเดียว)",
-      "vm.eb":"โหมดผู้ชม","vm.h2":"จะดูหรือเข้าร่วม คุณเลือกได้","vm.lead":"ทุกคนติดตามค่ำคืนได้ด้วย View Mode เฉพาะสมาชิกที่เช็คอินแล้วเท่านั้นที่เข้าร่วมในคลับได้",
-      "vm.cap":"ความสามารถ","vm.viewer":"View Mode Basic","vm.vip":"View Mode Plus","vm.player":"Play Pass",
-      "vm.r1":"ดูสมาชิกคืนนี้","vm.r2":"ดูรูปโปรไฟล์ขนาดใหญ่","vm.r3":"ผังที่นั่ง","vm.r4":"เข้าร่วมภายในคลับ","vm.r5":"ส่ง Heart, Star และ Pick3",
-      "vm.note":"ผู้เข้าร่วมจะไม่เห็นรายชื่อผู้ที่กำลังดูอยู่",
-      "vn.eb":"แพลตฟอร์มหลายสถานที่","vn.h2":"หนึ่งแพลตฟอร์ม หลายสถานที่ไนต์ไลฟ์","vn.v1s":"พัทยา ประเทศไทย","vn.v2s":"สถานที่ไนต์ไลฟ์","vn.live":"ไลฟ์","vn.tag":"สถานที่พันธมิตรเพิ่มเติมจะเข้าร่วมตลอดปี 2026",
-      "sf.eb":"ความปลอดภัยและความเป็นส่วนตัว","sf.h2":"ออกแบบโดยคำนึงถึงขอบเขต","sf.lead":"MangoX ทำให้การมีปฏิสัมพันธ์เป็นระเบียบและเป็นส่วนตัวด้วยการออกแบบ",
-      "sf.s1":"ไม่มีแชทในแอป","sf.s3":"ต้องสนใจตรงกันทั้งสองฝ่าย","sf.s4":"ปกป้องความเป็นส่วนตัวของผู้ชม","sf.s5":"ประสบการณ์ ณ สถานที่จริง",
-      "sf.foot":"สำหรับผู้ใหญ่เท่านั้น · การเชื่อมต่อดำเนินผ่านบริการภายนอกหลังจากทั้งสองฝ่ายสนใจกัน",
-      "ab.eb":"เกี่ยวกับผู้ให้บริการ","ab.m1":"เกาหลีใต้","ab.m2":"บริษัทเทคโนโลยี","ab.m3":"ผู้ให้บริการ MangoX",
-      "ab.net":"NetAI เป็นบริษัทเทคโนโลยีจากเกาหลีใต้ ที่พัฒนาแพลตฟอร์มดิจิทัลสำหรับความบันเทิงตามสถานที่และการมีส่วนร่วมทางสังคมในโลกจริง","ab.p1":"MangoX เป็นแอปโซเชียลตามสถานที่สำหรับผู้ใหญ่ ที่คลับไนท์ไลฟ์ที่รองรับ","ab.own":"MangoX เป็นผลิตภัณฑ์และบริการที่เป็นเจ้าของและดำเนินการโดย NetAI","ab.p3":"ดำเนินการจากประเทศเกาหลีใต้",
-      "fo.op1":"ดำเนินการโดย NetAI","fo.op2":"เกาหลีใต้","fo.privacy":"นโยบายความเป็นส่วนตัว","fo.terms":"ข้อกำหนดการให้บริการ","fo.copy":"© 2026 NetAI. MangoX เป็นผลิตภัณฑ์และบริการที่เป็นเจ้าของและดำเนินการโดย NetAI"
-    },
-    zh:{
-      "nav.how":"使用方式","nav.night":"夜晚","nav.venues":"场馆","nav.safety":"安全","nav.cta":"应用信息",
-      "hero.sub":"场馆夜生活平台","hero.t1":"发现。","hero.t2":"观看。","hero.t3":"连接。",
-      "hero.tag":"芭提雅之夜 — 在支持的俱乐部签到、表达好感，双方互有好感时通过 LINE 联系。","hero.platforms":"支持平台","hero.release":"1.3.1 版在各应用商店上线后即可下载。","hero.adults":"仅限成人",
-      "how.eb":"MangoX 如何运作","how.h2":"场馆内的三个步骤。","how.lead":"为真实夜晚设计的简单流程 — 到场签到，向喜欢的人表达好感，只有双方互相感兴趣时才会连接。",
-      "how.s1h":"签到","how.s1p":"抵达合作场馆并现场签到，即可进入当晚的场次。",
-      "how.s2h":"表达好感","how.s2p":"向感兴趣的人发送 Heart、Star 和 Pick3。这些是你们两人之间的私密信号。",
-      "how.s3h":"连接","how.s3p":"只有在双方互有兴趣后，连接才会开启。",
-      "how.note":"<strong>无应用内聊天。</strong><br>仅在双方互有兴趣时才可建立连接。",
-      "tl.eb":"逐小时的夜晚","tl.h2":"一个场馆。一个夜晚。五个时刻。","tl.lead":"MangoX 跟随场馆自己的时钟运行——从夜间场次开始到结束。",
-      "tl.e1":"签到","tl.d1":"开门。来宾签到，场次开始。",
-      "tl.e2":"场次开始","tl.d2":"俱乐部内可使用 Heart、Star 和 Pick3。",
-      "tl.e3":"场次 B","tl.d3":"夜晚渐入高潮，进入下一场次。",
-      "tl.e4":"场次 C","tl.d4":"最后一场 — 闭场前最后的连接机会。",
-      "tl.e5":"夜间场次结束","tl.d5":"当晚的场次结束。",
-      "fe.eb":"功能一览","fe.h2":"为现场而生。",
-      "fe.f1h":"现场成员","fe.f1p":"查看今晚参与的成员，不分先后。",
-      "fe.f2h":"座位图","fe.f2p":"选择你的区域，让俱乐部里的其他人知道你在哪里。",
-      "fe.f3h":"观看模式","fe.f3p":"随时随地，私密地观看整晚。",
-      "fe.f4h":"Pick3","fe.f4p":"选出今晚最感兴趣的最多三位 — 只传达给对方的私密信号。",
-      "fe.f5h":"Hearts","fe.f5p":"悄悄表达兴趣，仅在互相匹配时公开。",
-      "fe.f6h":"Day View","fe.f6p":"白天可查看所选俱乐部昨晚的部分成员（仅浏览）。",
-      "vm.eb":"观看模式","vm.h2":"浏览，或参与。由你选择。","vm.lead":"任何人都可以通过 View Mode 关注当晚。只有已签到的成员才能在现场参与。",
-      "vm.cap":"功能","vm.viewer":"View Mode Basic","vm.vip":"View Mode Plus","vm.player":"Play Pass",
-      "vm.r1":"查看今晚成员","vm.r2":"查看大图头像","vm.r3":"座位图","vm.r4":"在俱乐部内参与","vm.r5":"发送 Heart、Star 与 Pick3",
-      "vm.note":"参与者看不到浏览者名单。",
-      "vn.eb":"多场馆平台","vn.h2":"一个平台，多个夜生活场馆。","vn.v1s":"泰国 芭提雅","vn.v2s":"夜生活场馆","vn.live":"已上线","vn.tag":"更多合作场馆将在 2026 年陆续加入。",
-      "sf.eb":"安全与隐私","sf.h2":"在设计中守住边界。","sf.lead":"MangoX 通过设计让互动保持有序而私密。",
-      "sf.s1":"无应用内聊天","sf.s3":"需双方互有兴趣","sf.s4":"保护观看者隐私","sf.s5":"真实场馆体验",
-      "sf.foot":"仅限成人 · 连接在双方互有兴趣后通过外部服务处理。",
-      "ab.eb":"关于运营方","ab.m1":"韩国","ab.m2":"科技公司","ab.m3":"MangoX 运营方",
-      "ab.net":"NetAI 是一家总部位于韩国的科技公司，致力于开发场所型娱乐与线下社交参与的数字平台。","ab.p1":"MangoX 是面向成年人的场所型社交应用，用于支持的夜店。","ab.own":"MangoX 是由 NetAI 拥有并运营的产品与服务。","ab.p3":"在韩国运营。",
-      "fo.op1":"由 NetAI 运营","fo.op2":"韩国","fo.privacy":"隐私政策","fo.terms":"服务条款","fo.copy":"© 2026 NetAI。MangoX 是由 NetAI 拥有并运营的产品与服务。"
-    }
-  };
-  var LANG_HTML = {en:"en",ko:"ko",th:"th",zh:"zh-Hans"};
+  "en": {
+    "nav.how": "How it works",
+    "nav.night": "The night",
+    "nav.venues": "Venues",
+    "nav.safety": "Safety",
+    "nav.cta": "App info",
+    "hero.sub": "Venue-Based Nightlife Platform",
+    "hero.t1": "Discover.",
+    "hero.t2": "Watch.",
+    "hero.t3": "Connect.",
+    "hero.tag": "Nights out in Pattaya — check in at supported clubs, show interest, and connect on LINE when it’s mutual.",
+    "hero.platforms": "Supported platforms",
+    "hero.release": "Downloads open as version 1.3.1 is released on each store.",
+    "hero.adults": "Adults Only",
+    "how.eb": "How MangoX works",
+    "how.h2": "Three steps inside the venue.",
+    "how.lead": "A simple loop built for a real night out — check in on location, show interest in people you like, and connect only when interest is mutual.",
+    "how.s1h": "Check In",
+    "how.s1p": "Arrive at a participating venue and check in on location to enter the night's session.",
+    "how.s2h": "Show interest",
+    "how.s2p": "Use a Heart, Star or Pick3 to show someone you’re interested.",
+    "how.s3h": "Connect",
+    "how.s3p": "Exchange LINE details only when both of you agree to share them.",
+    "how.note": "<strong>No in-app chat.<\/strong><br>Connections are available only after mutual interest.",
+    "tl.eb": "The night, hour by hour",
+    "tl.h2": "One venue. One night. Five moments.",
+    "tl.lead": "A sample schedule in local time. Check the app for the times at your venue.",
+    "tl.e1": "Check In",
+    "tl.d1": "Doors open. Guests check in and the session begins.",
+    "tl.e2": "Session live",
+    "tl.d2": "Hearts, Star and Pick3 open inside the club.",
+    "tl.e3": "Session B",
+    "tl.d3": "The room resets into the next session as the night peaks.",
+    "tl.e4": "Session C",
+    "tl.d4": "Final session — last chance to connect before close.",
+    "tl.e5": "Night session ends",
+    "tl.d5": "The night session ends.",
+    "fe.eb": "What's inside",
+    "fe.h2": "Built for the room.",
+    "fe.f1h": "Live roster",
+    "fe.f1p": "See who is taking part tonight, in no particular order.",
+    "fe.f2h": "Seat map",
+    "fe.f2p": "Pick your zone so others in the club know where you are.",
+    "fe.f3h": "Club games",
+    "fe.f3p": "Open the games menu to see which games are available at your club.",
+    "fe.f4h": "Pick3",
+    "fe.f4p": "Choose up to three people you're most interested in tonight — a private signal to each of them.",
+    "fe.f5h": "Hearts",
+    "fe.f5p": "Tap the heart to let someone know you’re interested.",
+    "fe.f6h": "Day View",
+    "fe.f6p": "During the day, see some of last night's members at a club you choose (view only).",
+    "vm.eb": "Passes",
+    "vm.h2": "Choose how to join in.",
+    "vm.lead": "Day View is separate from both Night View and Play Pass. Check the venue and validity period before you buy.",
+    "vm.note": "Available passes, upgrades and prices appear in the app.",
+    "vn.eb": "Multi-venue platform",
+    "vn.h2": "One platform. Multiple nightlife venues.",
+    "vn.v1s": "Pattaya, Thailand",
+    "vn.v2s": "Nightlife venue",
+    "vn.tag": "Check the app for participating venues and current hours.",
+    "sf.eb": "Safety & privacy",
+    "sf.h2": "You choose when to connect.",
+    "sf.lead": "Share your LINE details only when you both agree. You can report or block someone in the app.",
+    "sf.s1": "No in-app chat",
+    "sf.s3": "Mutual interest required",
+    "sf.s4": "Report or block",
+    "sf.s5": "On-site check-in",
+    "sf.foot": "Adults only · Connections handled through external services after mutual interest.",
+    "ab.eb": "About the operator",
+    "ab.m1": "South Korea",
+    "ab.m2": "Technology Company",
+    "ab.m3": "Operator of MangoX",
+    "ab.net": "NetAI is a South Korea-based technology company building digital platforms for venue-based entertainment and real-world social participation.",
+    "ab.p1": "MangoX is a venue-based social app for adults at supported nightlife clubs.",
+    "ab.own": "MangoX is a product and service owned and operated by NetAI.",
+    "ab.p3": "Operated from South Korea.",
+    "fo.op1": "Operated by NetAI",
+    "fo.op2": "South Korea",
+    "fo.privacy": "Privacy Policy",
+    "fo.terms": "Terms of Service",
+    "fo.copy": "© 2026 NetAI. MangoX is a product and service owned and operated by NetAI.",
+    "fo.support": "Help & support",
+    "fo.delete": "Delete account",
+    "fo.child": "Child safety",
+    "preview.title": "Preview",
+    "preview.slot": "Tonight · Session A",
+    "preview.caption": "Sample profiles",
+    "vm.day": "During the day, view selected profiles from the previous night at your chosen venue.",
+    "vm.night": "View the current night session at a selected club without joining as a participant.",
+    "vm.play": "Check in at the venue to take part in the night session and send Hearts, Star and Pick3."
+  },
+  "ko": {
+    "nav.how": "이용 방법",
+    "nav.night": "운영 시간",
+    "nav.venues": "참여 클럽",
+    "nav.safety": "안전",
+    "nav.cta": "앱 안내",
+    "hero.sub": "클럽에서 만나는 새로운 인연",
+    "hero.t1": "발견.",
+    "hero.t2": "관전.",
+    "hero.t3": "연결.",
+    "hero.tag": "파타야의 제휴 클럽에서 체크인하고 마음에 드는 사람에게 하트를 보내세요. 서로 동의하면 LINE 연락처를 교환할 수 있어요.",
+    "hero.platforms": "지원 플랫폼",
+    "hero.release": "각 스토어에서 1.3.1이 출시되면 다운로드할 수 있습니다.",
+    "hero.adults": "성인 전용",
+    "how.eb": "시작하기",
+    "how.h2": "MangoX 이용 방법",
+    "how.lead": "클럽에 도착했다면 다음 세 단계로 관심을 표현해 보세요.",
+    "how.s1h": "체크인",
+    "how.s1p": "참여 클럽에 도착해 현장에서 체크인하면 그날 밤 세션이 시작됩니다.",
+    "how.s2h": "관심 보내기",
+    "how.s2p": "마음에 드는 사람에게 하트, Star 또는 Pick3로 관심을 표현하세요.",
+    "how.s3h": "연락처 교환",
+    "how.s3p": "두 사람이 모두 동의해야 LINE 연락처를 교환할 수 있습니다.",
+    "how.note": "<strong>앱 내 채팅 없음.<\/strong><br>연결은 상호 관심이 있을 때만 가능합니다.",
+    "tl.eb": "야간 세션",
+    "tl.h2": "한 클럽, 하룻밤, 다섯 순간.",
+    "tl.lead": "현지 시각 기준의 예시입니다. 실제 운영 시간은 앱에서 선택한 클럽의 안내를 확인하세요.",
+    "tl.e1": "체크인",
+    "tl.d1": "문이 열리고, 게스트가 체크인하며 세션이 시작됩니다.",
+    "tl.e2": "세션 시작",
+    "tl.d2": "클럽 안에서 하트, Star, Pick3를 사용할 수 있습니다.",
+    "tl.e3": "세션 B",
+    "tl.d3": "밤이 무르익으며 다음 세션으로 전환됩니다.",
+    "tl.e4": "세션 C",
+    "tl.d4": "마지막 세션 — 마감 전 마지막 연결 기회.",
+    "tl.e5": "나이트 세션 종료",
+    "tl.d5": "그날 밤의 세션이 끝납니다.",
+    "fe.eb": "주요 기능",
+    "fe.h2": "클럽에서 즐기는 MangoX",
+    "fe.f1h": "라이브 참가자",
+    "fe.f1p": "오늘 밤 참여 중인 사람을 순서 구분 없이 확인하세요.",
+    "fe.f2h": "좌석 지도",
+    "fe.f2p": "구역을 선택하면 클럽 안의 다른 참가자가 내 위치를 알 수 있습니다.",
+    "fe.f3h": "클럽 게임",
+    "fe.f3p": "선택한 클럽에서 즐길 수 있는 게임을 게임 메뉴에서 확인하세요.",
+    "fe.f4h": "Pick3",
+    "fe.f4p": "오늘 밤 가장 관심 있는 사람을 최대 3명까지 고르세요 — 각자에게만 전해지는 비공개 신호입니다.",
+    "fe.f5h": "하트",
+    "fe.f5p": "하트를 눌러 상대방에게 관심을 표현하세요.",
+    "fe.f6h": "Day View",
+    "fe.f6p": "낮 시간에 선택한 클럽의 어젯밤 멤버 일부를 볼 수 있습니다(보기 전용).",
+    "vm.eb": "이용권",
+    "vm.h2": "어떤 이용권이 필요할까요?",
+    "vm.lead": "Day View는 Night View와 Play Pass에 포함되지 않습니다. 구매 전 클럽과 이용 기간을 확인하세요.",
+    "vm.note": "구매할 수 있는 이용권, 업그레이드 조건과 가격은 앱에서 확인하세요.",
+    "vn.eb": "제휴 클럽",
+    "vn.h2": "오늘은 어느 클럽에 가시나요?",
+    "vn.v1s": "파타야, 태국",
+    "vn.v2s": "나이트라이프 클럽",
+    "vn.tag": "현재 이용 가능한 클럽과 운영 시간은 앱에서 확인하세요.",
+    "sf.eb": "안전과 프라이버시",
+    "sf.h2": "연락처 공유는 두 사람이 결정합니다.",
+    "sf.lead": "서로 동의한 경우에만 LINE 연락처를 공유합니다. 불편한 상대는 앱에서 신고하거나 차단할 수 있습니다.",
+    "sf.s1": "앱 내 채팅 없음",
+    "sf.s3": "상호 관심 필요",
+    "sf.s4": "신고 및 차단",
+    "sf.s5": "현장 체크인",
+    "sf.foot": "성인 전용 · 연결은 상호 관심 후 외부 서비스를 통해 처리됩니다.",
+    "ab.eb": "운영사 소개",
+    "ab.m1": "대한민국",
+    "ab.m2": "기술 기업",
+    "ab.m3": "MangoX 운영사",
+    "ab.net": "NetAI는 한국에 기반을 둔 기술 회사로, 오프라인 장소 기반 엔터테인먼트와 실제 현장 참여형 소셜 플랫폼을 개발합니다.",
+    "ab.p1": "MangoX는 지원 나이트라이프 클럽에서 이용하는 성인 대상 장소 기반 소셜 앱입니다.",
+    "ab.own": "MangoX는 NetAI가 소유하고 운영하는 제품 및 서비스입니다.",
+    "ab.p3": "대한민국에서 운영됩니다.",
+    "fo.op1": "NetAI 운영",
+    "fo.op2": "대한민국",
+    "fo.privacy": "개인정보처리방침",
+    "fo.terms": "이용약관",
+    "fo.copy": "© 2026 NetAI. MangoX는 NetAI가 소유하고 운영하는 제품 및 서비스입니다.",
+    "fo.support": "고객지원",
+    "fo.delete": "계정 삭제",
+    "fo.child": "아동 안전",
+    "preview.title": "화면 예시",
+    "preview.slot": "오늘 밤 · 세션 A",
+    "preview.caption": "예시 프로필",
+    "vm.day": "낮에 선택한 클럽의 전날 밤 참가자 중 공개된 프로필을 볼 수 있습니다.",
+    "vm.night": "현장에 참여하지 않고 선택한 클럽의 현재 야간 세션을 관전할 수 있습니다.",
+    "vm.play": "클럽에서 체크인한 후 야간 세션에 참여하고 하트, Star, Pick3를 보낼 수 있습니다."
+  },
+  "th": {
+    "nav.how": "วิธีใช้งาน",
+    "nav.night": "ค่ำคืน",
+    "nav.venues": "สถานที่",
+    "nav.safety": "ความปลอดภัย",
+    "nav.cta": "ข้อมูลแอป",
+    "hero.sub": "แพลตฟอร์มไนต์ไลฟ์ประจำสถานที่",
+    "hero.t1": "ค้นพบ.",
+    "hero.t2": "ชม.",
+    "hero.t3": "เชื่อมต่อ.",
+    "hero.tag": "ค่ำคืนในพัทยา — เช็คอินที่คลับที่รองรับ ส่งความสนใจ และเชื่อมต่อทาง LINE เมื่อสนใจกันทั้งสองฝ่าย",
+    "hero.platforms": "แพลตฟอร์มที่รองรับ",
+    "hero.release": "ดาวน์โหลดเวอร์ชัน 1.3.1 ได้เมื่อเปิดให้บริการในแต่ละสโตร์",
+    "hero.adults": "สำหรับผู้ใหญ่เท่านั้น",
+    "how.eb": "วิธีการทำงานของ MangoX",
+    "how.h2": "สามขั้นตอนภายในสถานที่",
+    "how.lead": "ขั้นตอนง่าย ๆ สำหรับค่ำคืนจริง — เช็คอินที่สถานที่ ส่งความสนใจให้คนที่คุณชอบ และเชื่อมต่อเมื่อสนใจกันทั้งสองฝ่ายเท่านั้น",
+    "how.s1h": "เช็คอิน",
+    "how.s1p": "มาถึงสถานที่ที่ร่วมรายการแล้วเช็คอินเพื่อเข้าสู่เซสชันของค่ำคืนนั้น",
+    "how.s2h": "แสดงความสนใจ",
+    "how.s2p": "ส่ง Heart, Star หรือ Pick3 ให้คนที่คุณสนใจ",
+    "how.s3h": "แลกช่องทางติดต่อ",
+    "how.s3p": "แลกเปลี่ยนข้อมูลติดต่อ LINE เมื่อทั้งสองฝ่ายยินยอมเท่านั้น",
+    "how.note": "<strong>ไม่มีแชทในแอป<\/strong><br>การเชื่อมต่อมีให้เมื่อทั้งสองฝ่ายสนใจกันเท่านั้น",
+    "tl.eb": "ค่ำคืน ทีละชั่วโมง",
+    "tl.h2": "หนึ่งสถานที่ หนึ่งค่ำคืน ห้าช่วงเวลา",
+    "tl.lead": "ตารางตัวอย่างตามเวลาท้องถิ่น โปรดดูเวลาจริงของแต่ละคลับในแอป",
+    "tl.e1": "เช็คอิน",
+    "tl.d1": "ประตูเปิด แขกเช็คอินและเซสชันเริ่มต้น",
+    "tl.e2": "เซสชันเริ่ม",
+    "tl.d2": "ใช้ Heart, Star และ Pick3 ได้ภายในคลับ",
+    "tl.e3": "เซสชัน B",
+    "tl.d3": "ห้องรีเซ็ตสู่เซสชันถัดไปเมื่อค่ำคืนถึงจุดพีก",
+    "tl.e4": "เซสชัน C",
+    "tl.d4": "เซสชันสุดท้าย — โอกาสสุดท้ายในการเชื่อมต่อก่อนปิด",
+    "tl.e5": "เซสชันกลางคืนสิ้นสุด",
+    "tl.d5": "เซสชันของคืนนี้สิ้นสุดลง",
+    "fe.eb": "ฟีเจอร์",
+    "fe.h2": "สร้างมาเพื่อห้องนั้น",
+    "fe.f1h": "ผู้เข้าร่วมสด",
+    "fe.f1p": "ดูว่าใครเข้าร่วมคืนนี้ โดยไม่มีการเรียงลำดับ",
+    "fe.f2h": "ผังที่นั่ง",
+    "fe.f2p": "เลือกโซนของคุณเพื่อให้คนในคลับรู้ว่าคุณอยู่ตรงไหน",
+    "fe.f3h": "เกมในคลับ",
+    "fe.f3p": "ดูเกมที่เล่นได้ในคลับที่เลือกจากเมนูเกม",
+    "fe.f4h": "Pick3",
+    "fe.f4p": "เลือกคนที่คุณสนใจที่สุดคืนนี้ได้สูงสุด 3 คน — เป็นสัญญาณส่วนตัวถึงแต่ละคน",
+    "fe.f5h": "Hearts",
+    "fe.f5p": "แตะหัวใจเพื่อแสดงว่าคุณสนใจ",
+    "fe.f6h": "Day View",
+    "fe.f6p": "ในช่วงกลางวัน ดูสมาชิกบางส่วนของเมื่อคืนในคลับที่คุณเลือก (ดูอย่างเดียว)",
+    "vm.eb": "บัตรผ่าน",
+    "vm.h2": "เลือกบัตรให้ตรงกับการใช้งาน",
+    "vm.lead": "Night View และ Play Pass ไม่รวมสิทธิ์ Day View โปรดตรวจสอบคลับและระยะเวลาใช้งานก่อนซื้อ",
+    "vm.note": "ดูบัตรที่ซื้อได้ เงื่อนไขการอัปเกรด และราคาในแอป",
+    "vn.eb": "แพลตฟอร์มหลายสถานที่",
+    "vn.h2": "หนึ่งแพลตฟอร์ม หลายสถานที่ไนต์ไลฟ์",
+    "vn.v1s": "พัทยา ประเทศไทย",
+    "vn.v2s": "สถานที่ไนต์ไลฟ์",
+    "vn.tag": "ตรวจสอบรายชื่อคลับที่เข้าร่วมและเวลาให้บริการได้ในแอป",
+    "sf.eb": "ความปลอดภัยและความเป็นส่วนตัว",
+    "sf.h2": "คุณเลือกได้ว่าจะแชร์ช่องทางติดต่อเมื่อใด",
+    "sf.lead": "แลกข้อมูลติดต่อ LINE เมื่อทั้งสองฝ่ายยินยอม คุณสามารถรายงานหรือบล็อกผู้ใช้ได้ในแอป",
+    "sf.s1": "ไม่มีแชทในแอป",
+    "sf.s3": "ต้องสนใจตรงกันทั้งสองฝ่าย",
+    "sf.s4": "รายงานหรือบล็อก",
+    "sf.s5": "เช็กอินที่สถานที่จริง",
+    "sf.foot": "สำหรับผู้ใหญ่เท่านั้น · การเชื่อมต่อดำเนินผ่านบริการภายนอกหลังจากทั้งสองฝ่ายสนใจกัน",
+    "ab.eb": "เกี่ยวกับผู้ให้บริการ",
+    "ab.m1": "เกาหลีใต้",
+    "ab.m2": "บริษัทเทคโนโลยี",
+    "ab.m3": "ผู้ให้บริการ MangoX",
+    "ab.net": "NetAI เป็นบริษัทเทคโนโลยีจากเกาหลีใต้ ที่พัฒนาแพลตฟอร์มดิจิทัลสำหรับความบันเทิงตามสถานที่และการมีส่วนร่วมทางสังคมในโลกจริง",
+    "ab.p1": "MangoX เป็นแอปโซเชียลตามสถานที่สำหรับผู้ใหญ่ ที่คลับไนท์ไลฟ์ที่รองรับ",
+    "ab.own": "MangoX เป็นผลิตภัณฑ์และบริการที่เป็นเจ้าของและดำเนินการโดย NetAI",
+    "ab.p3": "ดำเนินการจากประเทศเกาหลีใต้",
+    "fo.op1": "ดำเนินการโดย NetAI",
+    "fo.op2": "เกาหลีใต้",
+    "fo.privacy": "นโยบายความเป็นส่วนตัว",
+    "fo.terms": "ข้อกำหนดการให้บริการ",
+    "fo.copy": "© 2026 NetAI. MangoX เป็นผลิตภัณฑ์และบริการที่เป็นเจ้าของและดำเนินการโดย NetAI",
+    "fo.support": "ศูนย์ช่วยเหลือ",
+    "fo.delete": "ลบบัญชี",
+    "fo.child": "ความปลอดภัยของเด็ก",
+    "preview.title": "ตัวอย่าง",
+    "preview.slot": "คืนนี้ · รอบ A",
+    "preview.caption": "โปรไฟล์ตัวอย่าง",
+    "vm.day": "ดูโปรไฟล์บางส่วนจากคืนก่อนของคลับที่เลือกได้ในช่วงกลางวัน",
+    "vm.night": "ดูความเคลื่อนไหวในรอบกลางคืนของคลับที่เลือกโดยไม่ต้องเข้าร่วมที่คลับ",
+    "vm.play": "เช็คอินที่คลับเพื่อเข้าร่วมรอบกลางคืนและส่ง Heart, Star หรือ Pick3"
+  },
+  "zh": {
+    "nav.how": "使用方式",
+    "nav.night": "夜晚",
+    "nav.venues": "场馆",
+    "nav.safety": "安全",
+    "nav.cta": "应用信息",
+    "hero.sub": "场馆夜生活平台",
+    "hero.t1": "发现。",
+    "hero.t2": "观看。",
+    "hero.t3": "连接。",
+    "hero.tag": "芭提雅之夜 — 在支持的俱乐部签到、表达好感，双方互有好感时通过 LINE 联系。",
+    "hero.platforms": "支持平台",
+    "hero.release": "1.3.1 版在各应用商店上线后即可下载。",
+    "hero.adults": "仅限成人",
+    "how.eb": "MangoX 如何运作",
+    "how.h2": "场馆内的三个步骤。",
+    "how.lead": "为真实夜晚设计的简单流程 — 到场签到，向喜欢的人表达好感，只有双方互相感兴趣时才会连接。",
+    "how.s1h": "签到",
+    "how.s1p": "抵达合作场馆并现场签到，即可进入当晚的场次。",
+    "how.s2h": "表达好感",
+    "how.s2p": "用 Heart、Star 或 Pick3 向心仪的人表达好感。",
+    "how.s3h": "交换联系方式",
+    "how.s3p": "双方同意后才可交换 LINE 联系方式。",
+    "how.note": "<strong>无应用内聊天。<\/strong><br>仅在双方互有兴趣时才可建立连接。",
+    "tl.eb": "逐小时的夜晚",
+    "tl.h2": "一个场馆。一个夜晚。五个时刻。",
+    "tl.lead": "以下为当地时间示例，实际场次请在应用内查看所选场馆的安排。",
+    "tl.e1": "签到",
+    "tl.d1": "开门。来宾签到，场次开始。",
+    "tl.e2": "场次开始",
+    "tl.d2": "俱乐部内可使用 Heart、Star 和 Pick3。",
+    "tl.e3": "场次 B",
+    "tl.d3": "夜晚渐入高潮，进入下一场次。",
+    "tl.e4": "场次 C",
+    "tl.d4": "最后一场 — 闭场前最后的连接机会。",
+    "tl.e5": "夜间场次结束",
+    "tl.d5": "当晚的场次结束。",
+    "fe.eb": "功能一览",
+    "fe.h2": "为现场而生。",
+    "fe.f1h": "现场成员",
+    "fe.f1p": "查看今晚参与的成员，不分先后。",
+    "fe.f2h": "座位图",
+    "fe.f2p": "选择你的区域，让俱乐部里的其他人知道你在哪里。",
+    "fe.f3h": "俱乐部游戏",
+    "fe.f3p": "在游戏菜单中查看所选俱乐部可玩的游戏。",
+    "fe.f4h": "Pick3",
+    "fe.f4p": "选出今晚最感兴趣的最多三位 — 只传达给对方的私密信号。",
+    "fe.f5h": "Hearts",
+    "fe.f5p": "点按爱心，向对方表达好感。",
+    "fe.f6h": "Day View",
+    "fe.f6p": "白天可查看所选俱乐部昨晚的部分成员（仅浏览）。",
+    "vm.eb": "通行证",
+    "vm.h2": "选择适合你的通行证",
+    "vm.lead": "Night View 和 Play Pass 均不包含 Day View。购买前请确认场馆和有效期。",
+    "vm.note": "可购买的通行证、升级条件和价格请在应用内查看。",
+    "vn.eb": "多场馆平台",
+    "vn.h2": "一个平台，多个夜生活场馆。",
+    "vn.v1s": "泰国 芭提雅",
+    "vn.v2s": "夜生活场馆",
+    "vn.tag": "请在应用内查看当前支持的场馆和营业时间。",
+    "sf.eb": "安全与隐私",
+    "sf.h2": "是否交换联系方式，由双方决定。",
+    "sf.lead": "仅在双方同意后交换 LINE 联系方式。你可以在应用中举报或屏蔽对方。",
+    "sf.s1": "无应用内聊天",
+    "sf.s3": "需双方互有兴趣",
+    "sf.s4": "举报与屏蔽",
+    "sf.s5": "现场签到",
+    "sf.foot": "仅限成人 · 连接在双方互有兴趣后通过外部服务处理。",
+    "ab.eb": "关于运营方",
+    "ab.m1": "韩国",
+    "ab.m2": "科技公司",
+    "ab.m3": "MangoX 运营方",
+    "ab.net": "NetAI 是一家总部位于韩国的科技公司，致力于开发场所型娱乐与线下社交参与的数字平台。",
+    "ab.p1": "MangoX 是面向成年人的场所型社交应用，用于支持的夜店。",
+    "ab.own": "MangoX 是由 NetAI 拥有并运营的产品与服务。",
+    "ab.p3": "在韩国运营。",
+    "fo.op1": "由 NetAI 运营",
+    "fo.op2": "韩国",
+    "fo.privacy": "隐私政策",
+    "fo.terms": "服务条款",
+    "fo.copy": "© 2026 NetAI。MangoX 是由 NetAI 拥有并运营的产品与服务。",
+    "fo.support": "帮助中心",
+    "fo.delete": "删除账户",
+    "fo.child": "儿童安全",
+    "preview.title": "示例",
+    "preview.slot": "今晚 · 场次 A",
+    "preview.caption": "示例资料",
+    "vm.day": "白天可查看所选场馆前一晚开放浏览的部分资料。",
+    "vm.night": "可以观看所选俱乐部当晚的场次，无需到场参与。",
+    "vm.play": "在俱乐部现场签到后，可参与夜间场次并发送 Heart、Star 和 Pick3。"
+  },
+  "zh-hant": {
+    "nav.how": "使用方式",
+    "nav.night": "夜間時段",
+    "nav.venues": "場館",
+    "nav.safety": "安全",
+    "nav.cta": "App 資訊",
+    "hero.sub": "夜店社交平台",
+    "hero.t1": "探索。",
+    "hero.t2": "觀賞。",
+    "hero.t3": "連結。",
+    "hero.tag": "在芭達雅的合作夜店打卡，向心儀的對象表達好感。雙方同意後，即可透過 LINE 聯絡。",
+    "hero.platforms": "支援平台",
+    "hero.release": "各商店上架 1.3.1 版後即可下載。",
+    "hero.adults": "僅限成人",
+    "how.eb": "MangoX 使用方式",
+    "how.h2": "在夜店認識新朋友的三個步驟。",
+    "how.lead": "到場打卡，向喜歡的人表達好感，雙方有意願才進一步聯絡。",
+    "how.s1h": "打卡",
+    "how.s1p": "到達合作場館後，在現場打卡即可加入當晚的場次。",
+    "how.s2h": "表達好感",
+    "how.s2p": "用 Heart、Star 或 Pick3 向心儀的人表達好感。",
+    "how.s3h": "交換聯絡方式",
+    "how.s3p": "雙方同意後才可交換 LINE 聯絡方式。",
+    "how.note": "<strong>App 內沒有聊天室。<\/strong><br>雙方同意後即可交換聯絡方式。",
+    "tl.eb": "夜間時段",
+    "tl.h2": "一間夜店，一個夜晚，五個時刻。",
+    "tl.lead": "以下為當地時間範例，實際場次請在 App 內查看所選場館的安排。",
+    "tl.e1": "打卡",
+    "tl.d1": "場館開放，來賓打卡加入。",
+    "tl.e2": "場次開始",
+    "tl.d2": "在場館內使用 Heart、Star 和 Pick3。",
+    "tl.e3": "場次 B",
+    "tl.d3": "進入下一個夜間場次。",
+    "tl.e4": "場次 C",
+    "tl.d4": "把握今晚最後一個場次。",
+    "tl.e5": "夜間場次結束",
+    "tl.d5": "今晚的活動告一段落。",
+    "fe.eb": "功能一覽",
+    "fe.h2": "專為現場互動設計。",
+    "fe.f1h": "現場成員",
+    "fe.f1p": "查看今晚參加活動的成員，名單不分先後。",
+    "fe.f2h": "座位圖",
+    "fe.f2p": "選擇所在區域，讓其他參加者知道你的位置。",
+    "fe.f3h": "夜店遊戲",
+    "fe.f3p": "在遊戲選單中查看所選夜店可玩的遊戲。",
+    "fe.f4h": "Pick3",
+    "fe.f4p": "每晚最多可選擇三位心儀的對象。",
+    "fe.f5h": "Hearts",
+    "fe.f5p": "點一下愛心，向對方表達好感。",
+    "fe.f6h": "Day View",
+    "fe.f6p": "白天可查看所選夜店昨晚的部分成員，僅供瀏覽。",
+    "vm.eb": "通行證",
+    "vm.h2": "選擇適合你的通行證",
+    "vm.lead": "Night View 和 Play Pass 均不包含 Day View。購買前請確認場館及有效期限。",
+    "vm.note": "可購買的通行證、升級條件和價格請在 App 內查看。",
+    "vn.eb": "合作場館",
+    "vn.h2": "在不同夜店使用 MangoX。",
+    "vn.v1s": "泰國芭達雅",
+    "vn.v2s": "夜店",
+    "vn.tag": "請在 App 內查看目前支援的場館及營業時間。",
+    "sf.eb": "安全與隱私",
+    "sf.h2": "是否交換聯絡方式，由雙方決定。",
+    "sf.lead": "雙方同意後才交換 LINE 聯絡方式。你可以在 App 內檢舉或封鎖對方。",
+    "sf.s1": "App 內沒有聊天室",
+    "sf.s3": "雙方都有意願",
+    "sf.s4": "檢舉與封鎖",
+    "sf.s5": "現場簽到",
+    "sf.foot": "僅限成人 · 雙方同意後可透過外部服務聯絡。",
+    "ab.eb": "關於營運商",
+    "ab.m1": "韓國",
+    "ab.m2": "科技公司",
+    "ab.m3": "MangoX 營運商",
+    "ab.net": "NetAI 是一家韓國科技公司，為實體娛樂場所及現場社交活動開發數位平台。",
+    "ab.p1": "MangoX 是供成年人在合作夜店使用的社交 App。",
+    "ab.own": "MangoX 由 NetAI 擁有及營運。",
+    "ab.p3": "於韓國營運。",
+    "fo.op1": "由 NetAI 營運",
+    "fo.op2": "韓國",
+    "fo.privacy": "隱私權政策",
+    "fo.terms": "使用條款",
+    "fo.copy": "© 2026 NetAI。MangoX 由 NetAI 擁有及營運。",
+    "fo.support": "支援中心",
+    "fo.delete": "刪除帳號",
+    "fo.child": "兒童安全",
+    "preview.title": "範例",
+    "preview.slot": "今晚 · 場次 A",
+    "preview.caption": "範例個人檔案",
+    "vm.day": "白天可查看所選場館前一晚開放瀏覽的部分個人檔案。",
+    "vm.night": "可以觀看所選夜店當晚的場次，無須到場參與。",
+    "vm.play": "在夜店現場打卡後，可參與夜間場次並傳送 Heart、Star 和 Pick3。"
+  }
+};
+  var LANG_HTML = {"en":"en","ko":"ko","th":"th","zh":"zh-Hans","zh-hant":"zh-Hant"};
+  function languageExists(k){return Object.prototype.hasOwnProperty.call(LANG_HTML,k);}
   function applyLang(lang){
-    if(!I18N[lang]) lang="en";
+    if(!languageExists(lang))lang="en";
     var d=I18N[lang];
-    document.documentElement.setAttribute("lang", LANG_HTML[lang]||lang);
+    document.documentElement.lang=LANG_HTML[lang];
+    document.title="MangoX — "+d["hero.sub"];
+    document.querySelector('meta[name="description"]').content=d["hero.tag"];
     document.querySelectorAll("[data-i18n]").forEach(function(el){
-      var k=el.getAttribute("data-i18n"); if(d[k]!=null) el.textContent=d[k];
+      el.textContent=d[el.getAttribute("data-i18n")];
     });
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){
-      var k=el.getAttribute("data-i18n-html"); if(d[k]!=null) el.innerHTML=d[k];
+      el.innerHTML=d[el.getAttribute("data-i18n-html")];
     });
-    var pathSuffix = lang === "en" ? "/" : "/" + lang + "/";
-    document.querySelector('[data-i18n="fo.privacy"]').href = "/legal/privacy" + pathSuffix;
-    document.querySelector('[data-i18n="fo.terms"]').href = "/legal/terms" + pathSuffix;
+    var suffix=lang==="en" ? "/" : "/"+lang+"/";
+    document.querySelectorAll("[data-local-route]").forEach(function(a){
+      a.href=a.dataset.localRoute+suffix;
+    });
     document.querySelectorAll(".lang button").forEach(function(b){
-      b.classList.toggle("on", b.getAttribute("data-lang")===lang);
+      var active=b.dataset.lang===lang;
+      b.classList.toggle("on",active);
+      b.setAttribute("aria-pressed",String(active));
     });
-    try{ localStorage.setItem("mangox_lang", lang); }catch(e){}
+    try{localStorage.setItem("mangox_lang",lang);}catch(e){}
   }
   (function(){
     document.querySelectorAll(".lang button").forEach(function(b){
-      b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+      b.addEventListener("click",function(){
+        applyLang(b.dataset.lang);
+        try{
+          var url=new URL(window.location.href);
+          url.searchParams.set("lang",b.dataset.lang);
+          history.replaceState(null,"",url);
+        }catch(e){}
+      });
     });
-    var lang="en";
-    try{ var s=localStorage.getItem("mangox_lang"); if(s && I18N[s]) lang=s; }catch(e){}
+    var lang=new URLSearchParams(location.search).get("lang");
+    if(!languageExists(lang)){
+      try{lang=localStorage.getItem("mangox_lang");}catch(e){}
+    }
     applyLang(lang);
   })();
 
   (function(){
-    var els=document.querySelectorAll(".reveal");
-    if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in");});return;}
-    var io=new IntersectionObserver(function(en){
-      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});
-    },{threshold:.12});
-    els.forEach(function(e){if(!e.classList.contains("in"))io.observe(e);});
+    if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    });
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){io.observe(el);});
+    document.documentElement.classList.add("motion");
   })();
 </script>
 </body>

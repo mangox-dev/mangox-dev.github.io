@@ -13,7 +13,7 @@
     --ink: #1c1a17;
     --ink-soft: #4a4640;
     --rule: #e8e2d4;
-    --accent: #d97706;
+    --accent: #964704;
     --accent-soft: #fef3c7;
     --max-width: 720px;
   }
@@ -175,6 +175,10 @@
     h2 { font-size: 18px; }
     .lang-switcher { font-size: 12px; gap: 8px 12px; padding: 12px; }
   }
+  body{overflow-wrap:anywhere}
+  html[lang^="zh"] body,html[lang="th"] body{word-break:normal}
+  .request-link{margin-top:12px}
+  .mailto-button{overflow-wrap:anywhere;max-width:100%}
 </style>
 </head>
 <body>
@@ -186,16 +190,16 @@
     <p class="effective">วันที่มีผลบังคับใช้: 19 พฤษภาคม 2026</p>
     <p class="governing">ฉบับภาษาไทยนี้เป็นคำแปลเพื่อช่วยให้ผู้ใช้เข้าใจเนื้อหา หากมีความแตกต่างในการตีความ ให้ยึดฉบับภาษาอังกฤษเป็นหลัก</p>
   </header>
+<p class="callout">หากเข้าสู่ระบบได้ คุณยังขอลบบัญชีได้จากเมนูบัญชีใน MangoX หากใช้แอปไม่ได้ ให้ส่งคำขอทางอีเมลตามวิธีด้านล่าง <a href="#request">วิธีขอลบบัญชี ↓</a></p>
 <p>หน้านี้อธิบายวิธีขอให้ลบบัญชี <strong>MangoX</strong> และข้อมูลส่วนบุคคลที่เกี่ยวข้อง ท่านสามารถใช้หน้านี้ได้แม้ว่าจะไม่ได้ติดตั้งแอป MangoX แล้วก็ตาม</p>
 <h2>1. เกี่ยวกับ MangoX</h2>
 <p>MangoX เป็นบริการออนไลน์ที่อิงตำแหน่งที่ตั้งสำหรับผู้ใหญ่ ผู้ใช้สามารถเช็คอินที่สถานที่ที่ร่วมรายการ ดูว่าใครกำลังเข้าร่วมเซสชันของสถานที่ และใช้ฟีเจอร์การเข้าร่วมและการโต้ตอบภายในแอป</p>
-<h2>2. วิธีขอให้ลบข้อมูล</h2>
+<h2 id="request">2. วิธีขอให้ลบข้อมูล</h2>
 <p>ในการขอให้ลบบัญชี MangoX และข้อมูลส่วนบุคคลที่เกี่ยวข้อง โปรดส่งอีเมลถึง <a href="mailto:support@mangox.app">support@mangox.app</a> พร้อมข้อมูลที่เพียงพอให้เราระบุบัญชีของท่านได้</p>
 <p>ข้อมูลที่ควรระบุ:</p>
 <ul>
-  <li>รหัสผู้ใช้ LINE (LINE user ID) ของท่าน หากทราบ</li>
+  <li>วิธีที่ใช้เข้าสู่ระบบ หากจำได้ คุณส่งคำขอได้แม้ไม่ทราบรหัสผู้ใช้ LINE</li>
   <li>ชื่อเล่นใน MangoX หากทราบ</li>
-  <li>สถานที่ เซสชัน หรือวันที่เช็คอินครั้งล่าสุดโดยประมาณ หากเป็นประโยชน์</li>
   <li>ที่อยู่อีเมลหรือช่องทางติดต่อสำหรับการติดตามผล</li>
 </ul>
 <p>โปรด <strong>อย่า</strong> ส่งรหัสผ่าน โทเค็นการเข้าถึง หรือความลับเพื่อยืนยันตัวตนใดๆ</p>
@@ -204,13 +208,11 @@
 <h2>4. เนื้อหาอีเมลที่แนะนำ</h2>
 <p>ท่านสามารถคัดลอกแม่แบบด้านล่างไปวางในอีเมล เนื้อหาเป็นภาษาอังกฤษเพื่อให้ทีมสนับสนุนของเราประมวลผลได้อย่างสม่ำเสมอ</p>
 <div class="email-template">I request deletion of my MangoX account and related personal data.
-LINE user ID:
-MangoX nickname:
-Approximate last venue/session/date:
-Contact email:
-Additional notes:
+Sign-in method (if known)  ______
+MangoX nickname (if known)  ______
+Contact email  ______
 Please contact me if you need additional verification.</div>
-<p><a class="mailto-button" href="mailto:support@mangox.app?subject=MangoX%20Account%20Deletion%20Request&body=I%20request%20deletion%20of%20my%20MangoX%20account%20and%20related%20personal%20data.%0D%0ALINE%20user%20ID%3A%0D%0AMangoX%20nickname%3A%0D%0AApproximate%20last%20venue%2Fsession%2Fdate%3A%0D%0AContact%20email%3A%0D%0AAdditional%20notes%3A%0D%0APlease%20contact%20me%20if%20you%20need%20additional%20verification.">เปิดอีเมลถึง support@mangox.app</a></p>
+<p><a class="mailto-button" href="mailto:support@mangox.app?subject=MangoX%20Account%20Deletion%20Request&amp;body=I%20request%20deletion%20of%20my%20MangoX%20account%20and%20related%20personal%20data.%0D%0ASign-in%20method%20%28if%20known%29%20%20______%0D%0AMangoX%20nickname%20%28if%20known%29%20%20______%0D%0AContact%20email%20%20______%0D%0APlease%20contact%20me%20if%20you%20need%20additional%20verification.">เปิดอีเมลถึง support@mangox.app</a></p>
 <h2>5. ขั้นตอนถัดไป</h2>
 <ul>
   <li>ทีมสนับสนุน MangoX อาจตรวจสอบคำขอและยืนยันบัญชีของท่าน</li>
@@ -244,6 +246,7 @@ Please contact me if you need additional verification.</div>
 <p>สำหรับรายละเอียดเกี่ยวกับข้อมูลที่เราเก็บและวิธีที่เราใช้ข้อมูล โปรดดู <a href="/legal/privacy/th">นโยบายความเป็นส่วนตัว</a> และ <a href="/legal/terms/th">ข้อกำหนดการใช้งาน</a></p>
 <h2>10. ติดต่อ</h2>
 <p>หากท่านมีคำถามเกี่ยวกับการลบบัญชีหรือข้อมูล โปรดติดต่อ <a href="mailto:support@mangox.app">support@mangox.app</a></p>
+  <p class="request-link"><a href="/support/th/">← ศูนย์ช่วยเหลือ</a></p>
   <footer><span>MangoX · คำขอลบบัญชี · Effective 2026-05-19</span><span><a href="/legal/privacy/th">นโยบายความเป็นส่วนตัว</a> · <a href="/legal/terms/th">ข้อกำหนดการใช้งาน</a></span></footer>
 </main>
 </body>
