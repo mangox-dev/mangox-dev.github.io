@@ -161,6 +161,11 @@
     h2 { font-size: 18px; }
     .lang-switcher { font-size: 12px; gap: 8px 12px; padding: 12px; }
   }
+  .changes { margin: 20px 0; }
+  .changes summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 0; }
+  .changes dl { margin: 0 0 20px; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+  .changes dt { font-weight: 600; margin-top: 8px; }
+  .changes dd { margin: 0 0 8px; }
 </style>
 </head>
 <body>
@@ -169,7 +174,7 @@
   <header class="doc">
     <p class="eyebrow">MangoX · Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="effective">Published and effective · <time datetime="2026-12-25">25 December 2026</time></p>
+    <p class="effective">Published and effective · <time datetime="2026-12-27">27 December 2026</time></p>
     <p class="governing">This English version is the primary version. Translations are provided for user convenience.</p>
     <nav class="quick-links" aria-label="Quick links">
       <a href="#visibility">Visibility and contacts</a>
@@ -188,12 +193,13 @@
 <p>You can sign in with LINE or Apple where supported on your device. We use the identifier issued by your chosen provider and the authentication result to create and verify your MangoX account. Depending on your LINE permissions, we may also receive your display name and profile photo. MangoX does not receive your password for either service.</p>
 <p>Accounts that MangoX issues for app review or operational testing sign in with an ID and password that we provide. These accounts cannot be created in the app.</p>
 <p>We use session information to keep you signed in. Sign out of MangoX in the app when you finish using a shared device.</p>
+<p>Some versions of the app include WeChat software provided by Tencent. WeChat sign-in is not open yet. The app uses this software to check on your device whether WeChat is installed: on iPhone, when the sign-in screen is shown; on Android, when you tap the WeChat button. If you tap the button, the app may contact our server to start sign-in. No MangoX account is created. See <a href="https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/RYiYJkLOrQwu0nb8" rel="noopener">Tencent’s rules for this software (Chinese)</a>.</p>
 <h2>5. Profile information</h2>
 <p>We store your nickname, gender, the languages you choose to show, confirmation of adult status and any photo you add on our servers to create your profile and check eligibility. Section 10 explains what other members can see.</p>
 <h2>6. Location and venue check-in</h2>
 <p>To support venue check-in and geofence-based session participation, MangoX collects your device location (GPS or equivalent) while you are using the relevant features.</p><ul><li>Location is used to confirm that you are physically at or near a participating venue.</li><li>Location is used to associate you with the correct venue session for participation features.</li><li>We do not continuously track your background location for advertising purposes.</li><li>You can revoke location permissions in your device settings; doing so may disable check-in and related features.</li></ul>
 <p>While you are taking part in a venue session, the app keeps confirming your location even when it is not on screen, so that you stay correctly listed in that session. On Android, a notification is shown while this is happening. These checks run only while you are taking part in a session.</p>
-<p>If you do not allow location, you can choose “Continue without location” and still use features that do not need check-in, such as the viewer screens available to you.</p>
+<p>You can still use features that do not need check-in without allowing location access, such as the viewer screens available to you.</p>
 <h2>7. Profile photo and automated image analysis</h2>
 <p>When you upload a profile photo, the image is stored on our servers and processed by automated image analysis — including third-party services such as <strong>AWS Rekognition</strong>. The analysis is used solely to assess the photo for:</p><ul><li>Basic image quality.</li><li>Presence of a clearly visible face.</li><li>Number of faces in the image.</li><li>Suitability as a real profile photo.</li><li>Detection of clearly inappropriate or unsafe content.</li></ul><p>This analysis is <strong>not</strong> identity verification, and we do not use facial data to identify you outside the Service, to track you across other services, or to share biometric data with advertisers.</p>
 <h2>8. Games, interactions and service activity</h2>
@@ -254,11 +260,34 @@
 <h2>15. International processing</h2>
 <p>Your information may be processed or stored outside your country of residence in regions where our service providers, such as Supabase, Render, AWS, Google, Apple and LINE, operate. For questions about international processing, contact us using Section 17.</p>
 <h2>16. Changes to this Privacy Policy</h2>
-<p>This update corrects which providers store and screen profile photos, and adds how to delete only your LINE contact, notification delivery, the languages shown on your profile, location checks during a session, Review Club and our updated list of service providers. The notice in Section 10 about Star cards in some earlier versions of the app still applies. Your visibility settings stay the same.</p>
+<p>This update corrects which providers store and screen profile photos, and adds how to delete only your LINE contact, notification delivery, the languages shown on your profile, location checks during a session, Review Club and our updated list of service providers. The notice in Section 10 about Star cards in some earlier versions of the app still applies. Your visibility settings stay the same. It also adds a notice about the WeChat software included in some app versions.</p>
 <p>We publish changes and their effective dates on this page. For material changes, we also notify you through the app or other appropriate channels where required. Where separate consent is required, publishing this policy does not replace it.</p>
+<details class="changes" id="changes"><summary>Compare the text before and after</summary>
+<p>Before: version of 24 December 2026. After: this version.</p>
+<dl><dt>Section 4 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Accounts that MangoX issues for app review or operational testing sign in with an ID and password that we provide. These accounts cannot be created in the app.</dd></dl>
+<dl><dt>Section 4 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Some versions of the app include WeChat software provided by Tencent. WeChat sign-in is not open yet. The app uses this software to check on your device whether WeChat is installed: on iPhone, when the sign-in screen is shown; on Android, when you tap the WeChat button. If you tap the button, the app may contact our server to start sign-in. No MangoX account is created. See Tencent’s rules for this software (Chinese).</dd></dl>
+<dl><dt>Section 5 · Before</dt><dd>We store your nickname, gender, confirmation of adult status and any photo you add on our servers to create your profile and check eligibility. Section 10 explains what other members can see.</dd><dt>After</dt><dd>We store your nickname, gender, the languages you choose to show, confirmation of adult status and any photo you add on our servers to create your profile and check eligibility. Section 10 explains what other members can see.</dd></dl>
+<dl><dt>Section 6 · Before</dt><dd>(new)</dd><dt>After</dt><dd>While you are taking part in a venue session, the app keeps confirming your location even when it is not on screen, so that you stay correctly listed in that session. On Android, a notification is shown while this is happening. These checks run only while you are taking part in a session.</dd></dl>
+<dl><dt>Section 6 · Before</dt><dd>(new)</dd><dt>After</dt><dd>You can still use features that do not need check-in without allowing location access, such as the viewer screens available to you.</dd></dl>
+<dl><dt>Section 8 · Before</dt><dd>(new)</dd><dt>After</dt><dd>We also record GAME XP. You earn XP in the same way whether you play publicly or privately.</dd></dl>
+<dl><dt>Section 8 · Before</dt><dd>(new)</dd><dt>After</dt><dd>If you allow notifications, we store your device’s notification token and use it to send notifications about your account, sessions and interactions. Notifications are delivered through Google Firebase Cloud Messaging and, on iPhone, Apple Push Notification service. When you open the app, the Firebase SDK may send a device identifier to Google even before you sign in. You can turn notifications off in your device settings.</dd></dl>
+<dl><dt>Section 8 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Review Club is a space for app review. It uses test profiles prepared by MangoX and does not show real members’ data. Accounts used there are issued by MangoX (see Section 4).</dd></dl>
+<dl><dt>Section 10 · Before</dt><dd>People in the same session can see each other’s nickname, approved profile photo, gender and participation status. The venue and time can reveal a visit. Even if you keep your activity off viewer screens, you may still appear in the session’s participant list.</dd><dt>After</dt><dd>People in the same session can see each other’s nickname, approved profile photo, gender, the languages they chose to show and participation status. The venue and time can reveal a visit. Even if you keep your activity off viewer screens, you may still appear in the session’s participant list.</dd></dl>
+<dl><dt>Section 10 · Before</dt><dd>Adding a LINE ID for contact is optional. Contact sharing is a separate choice from viewer visibility. A match may see the LINE ID you entered depending on your sharing settings and whether a contact exchange request was made and accepted. Check these settings when adding or changing your ID.</dd><dt>After</dt><dd>Adding a LINE ID for contact is optional. Contact sharing is a separate choice from viewer visibility. A match may see the LINE ID you entered depending on your sharing settings and whether a contact exchange request was made and accepted. Check these settings when adding or changing your ID. You can turn sharing off or delete the contact at any time, as explained in Section 12.</dd></dl>
+<dl><dt>Section 10 · Before</dt><dd>We use LINE or Apple for sign-in, Supabase for data storage and authentication, and AWS (including Rekognition) for photo storage and analysis. Apple or Google processes in-app purchases through its store. Hosting, logging and analytics providers may process information to help us operate the service.</dd><dt>After</dt><dd>We use LINE or Apple for sign-in; Supabase for our database, authentication and photo storage; Render to run our API server; and Google Firebase Cloud Messaging and Apple Push Notification service to deliver notifications. MangoX uses AWS Rekognition to automatically screen uploaded profile photos and stores approved photos in Supabase Storage. Apple or Google processes in-app purchases through its store. Hosting, logging and analytics providers may process information to help us operate the service.</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Delete your MangoX account</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Delete only your LINE contact and keep your account</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>You can delete the LINE ID or friend link you added for contact without deleting your MangoX account.</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>In the app · In MY, open the LINE contact section and choose Unregister. This deletes the saved contact and your consent to share it.</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Without the app · Email support@mangox.app and ask us to delete only your contact details. We may need to verify your identity. Do not send passwords or verification codes.</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>What stays · Your MangoX account, profile, sign-in method, purchase records and passes stay as they are. The LINE or Apple identifier used for sign-in is separate from this contact and is not affected.</dd></dl>
+<dl><dt>Section 12 · Before</dt><dd>(new)</dd><dt>After</dt><dd>Turning sharing off is different from deleting. When sharing is off, other members cannot see your contact in the app, but it stays saved until you delete it. We cannot remove a contact that another person has already copied or saved outside MangoX.</dd></dl>
+<dl><dt>Section 15 · Before</dt><dd>Your information may be processed or stored outside your country of residence in regions where infrastructure providers such as Supabase and AWS operate. For questions about international processing, contact us using Section 17.</dd><dt>After</dt><dd>Your information may be processed or stored outside your country of residence in regions where our service providers, such as Supabase, Render, AWS, Google, Apple and LINE, operate. For questions about international processing, contact us using Section 17.</dd></dl>
+<dl><dt>Section 16 · Before</dt><dd>This update explains when a sign-in identifier may appear on a Star card in some earlier versions of the app. Your visibility settings stay the same.</dd><dt>After</dt><dd>This update corrects which providers store and screen profile photos, and adds how to delete only your LINE contact, notification delivery, the languages shown on your profile, location checks during a session, Review Club and our updated list of service providers. The notice in Section 10 about Star cards in some earlier versions of the app still applies. Your visibility settings stay the same. It also adds a notice about the WeChat software included in some app versions.</dd></dl>
+</details>
 <h2>17. Contact</h2>
 <p>For privacy questions, requests to exercise your rights or complaints, contact MangoX Support at <a href="mailto:support@mangox.app">support@mangox.app</a>.</p>
-  <footer><span>MangoX · Privacy Policy · <time datetime="2026-12-25">25 December 2026</time></span><span><a href="/legal/terms">Terms of Use →</a></span></footer>
+  <footer><span>MangoX · Privacy Policy · <time datetime="2026-12-27">27 December 2026</time></span><span><a href="/legal/terms">Terms of Use →</a></span></footer>
 </main>
 </body>
 </html>
